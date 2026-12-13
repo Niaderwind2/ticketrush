@@ -7,6 +7,8 @@ namespace TicketRush.Api.Infrastructure;
 public sealed class PgReservationRepository(NpgsqlDataSource db) : IReservationRepository
 {
     private const string ActiveStatuses = "('Held', 'Paid')";
+    // Une place bloquée depuis plus de 10 minutes est remise en vente : elle ne compte plus pour le client.
+    private const string NotExpired = "AND NOT (status = 'Held' AND held_at < now() - interval '10 minutes')";
 
     public async Task<Seat?> FindSeatAsync(int eventId, int seatId)
     {
@@ -30,7 +32,7 @@ public sealed class PgReservationRepository(NpgsqlDataSource db) : IReservationR
     public async Task<int> CountActiveForCustomerAsync(int eventId, string customerId)
     {
         await using var cmd = db.CreateCommand(
-            $"SELECT count(*)::int FROM reservations WHERE event_id = $1 AND customer_id = $2 AND status IN {ActiveStatuses}");
+            $"SELECT count(*)::int FROM reservations WHERE event_id = $1 AND customer_id = $2 AND status IN {ActiveStatuses} {NotExpired}");
         cmd.Parameters.AddWithValue(eventId);
         cmd.Parameters.AddWithValue(customerId);
         return (int)(await cmd.ExecuteScalarAsync())!;
@@ -38,11 +40,28 @@ public sealed class PgReservationRepository(NpgsqlDataSource db) : IReservationR
 
     public async Task<Reservation> InsertAsync(NewReservation n)
     {
-        await using var cmd = db.CreateCommand("""
+        // Le quota se vérifie dans la même transaction que l'insertion, sous un verrou propre au client :
+        // deux demandes simultanées du même client passent l'une après l'autre.
+        await using var conn = await db.OpenConnectionAsync();
+        await using var tx = await conn.BeginTransactionAsync();
+        await using (var lockCmd = new NpgsqlCommand("SELECT pg_advisory_xact_lock(hashtext($1 || ':' || $2))", conn, tx))
+        {
+            lockCmd.Parameters.AddWithValue(n.EventId.ToString());
+            lockCmd.Parameters.AddWithValue(n.CustomerId);
+            await lockCmd.ExecuteNonQueryAsync();
+        }
+        await using (var countCmd = new NpgsqlCommand(
+            $"SELECT count(*)::int FROM reservations WHERE event_id = $1 AND customer_id = $2 AND status IN {ActiveStatuses} {NotExpired}", conn, tx))
+        {
+            countCmd.Parameters.AddWithValue(n.EventId);
+            countCmd.Parameters.AddWithValue(n.CustomerId);
+            Quota.Check((int)(await countCmd.ExecuteScalarAsync())!, 1);
+        }
+        await using var cmd = new NpgsqlCommand("""
             INSERT INTO reservations (event_id, seat_id, customer_id, tariff, status, price_cents, idempotency_key)
             VALUES ($1, $2, $3, $4, 'Held', $5, $6)
             RETURNING *
-            """);
+            """, conn, tx);
         cmd.Parameters.AddWithValue(n.EventId);
         cmd.Parameters.AddWithValue(n.SeatId);
         cmd.Parameters.AddWithValue(n.CustomerId);
@@ -51,12 +70,18 @@ public sealed class PgReservationRepository(NpgsqlDataSource db) : IReservationR
         cmd.Parameters.AddWithValue((object?)n.IdempotencyKey ?? DBNull.Value);
         try
         {
-            await using var r = await cmd.ExecuteReaderAsync();
-            await r.ReadAsync();
-            return Map(r);
+            Reservation created;
+            await using (var r = await cmd.ExecuteReaderAsync())
+            {
+                await r.ReadAsync();
+                created = Map(r);
+            }
+            await tx.CommitAsync();
+            return created;
         }
         catch (PostgresException e) when (e.SqlState == PostgresErrorCodes.UniqueViolation)
         {
+            await tx.RollbackAsync();
             // Deux requêtes simultanées : la base a laissé passer la première et bloqué la seconde.
             // Si c'est un double clic, la première requête a déjà créé la réservation : on la renvoie.
             if (n.IdempotencyKey is not null
