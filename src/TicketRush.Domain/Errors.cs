@@ -20,3 +20,6 @@ public sealed class HoldExpiredException(Guid id)
 
 public sealed class PaymentRefusedException(string reason)
     : DomainException($"Paiement refusé : {reason}");
+
+public sealed class PaymentUnavailableException()
+    : DomainException("Le service de paiement ne répond pas. Votre place reste réservée : réessayez dans un instant.");

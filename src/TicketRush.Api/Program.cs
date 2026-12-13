@@ -11,7 +11,11 @@ var paymentUrl = builder.Configuration["Payment:BaseUrl"] ?? "http://localhost:5
 
 builder.Services.AddSingleton(_ => NpgsqlDataSource.Create(connectionString));
 builder.Services.AddSingleton<IReservationRepository, PgReservationRepository>();
-builder.Services.AddHttpClient<IPaymentGateway, HttpPaymentGateway>(c => c.BaseAddress = new Uri(paymentUrl));
+builder.Services.AddHttpClient<IPaymentGateway, HttpPaymentGateway>(c =>
+{
+    c.BaseAddress = new Uri(paymentUrl);
+    c.Timeout = TimeSpan.FromSeconds(3); // par défaut, .NET attend 100 secondes
+});
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<ReservationService>();
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
@@ -71,6 +75,7 @@ app.MapPost("/reservations/{id:guid}/pay", async (Guid id, ReservationService se
     catch (ReservationNotFoundException e) { return Results.NotFound(new { error = e.Message }); }
     catch (HoldExpiredException e) { return Results.Conflict(new { error = e.Message }); }
     catch (PaymentRefusedException e) { return Results.Json(new { error = e.Message }, statusCode: 402); }
+    catch (PaymentUnavailableException e) { return Results.Json(new { error = e.Message }, statusCode: 503); }
 });
 
 // Points d'entrée réservés à la démo en cours : à ne jamais exposer en production.
