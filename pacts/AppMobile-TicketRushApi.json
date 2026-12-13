@@ -4,11 +4,11 @@
   },
   "interactions": [
     {
-      "description": "une demande de réservation sur une place déjà prise",
+      "description": "une demande de reservation sur une place deja prise",
       "pending": false,
       "providerStates": [
         {
-          "name": "la place 121 du concert 1 est déjà réservée"
+          "name": "la place 121 du concert 1 est deja reservee"
         }
       ],
       "request": {
@@ -36,7 +36,7 @@
       "type": "Synchronous/HTTP"
     },
     {
-      "description": "une demande de réservation sur une place libre",
+      "description": "une demande de reservation sur une place libre",
       "pending": false,
       "providerStates": [
         {
