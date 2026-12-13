@@ -1,0 +1,26 @@
+# Codex : le dossier tests/ est en lecture seule pour l'IA.
+# Codex ne lit ce fichier que si vous avez déclaré le projet « de confiance » au premier lancement.
+default_permissions = "tdd"
+
+[permissions.tdd.filesystem]
+":root" = "read"
+":tmpdir" = "write"
+"~/.nuget" = "write"
+"~/.dotnet" = "write"
+"~/.local/share/NuGet" = "write"
+
+[permissions.tdd.filesystem.":workspace_roots"]
+"." = "write"
+"tests" = "read"
+# dotnet test doit pouvoir compiler les projets de tests : leurs dossiers bin et obj restent modifiables.
+# Lancez « dotnet build » une fois avant Codex pour que ces dossiers existent.
+"tests/TicketRush.UnitTests/bin" = "write"
+"tests/TicketRush.UnitTests/obj" = "write"
+"tests/TicketRush.IntegrationTests/bin" = "write"
+"tests/TicketRush.IntegrationTests/obj" = "write"
+"tests/TicketRush.ContractTests/bin" = "write"
+"tests/TicketRush.ContractTests/obj" = "write"
+
+[permissions.tdd.network]
+# dotnet test communique avec ses processus par le réseau local, et Testcontainers parle à Docker.
+enabled = true

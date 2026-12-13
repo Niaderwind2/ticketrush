@@ -37,7 +37,7 @@
 <div class="card accent"><h3>Rédiger</h3><p>Écrire une stratégie et un plan de test avec une trame que vous réutiliserez pour Good Food.</p></div>
 </div>
 
-<h2>La journée</h2>
+<h2>La version un jour</h2>
 <div class="table-wrap"><table>
 <tr><th>Horaire</th><th>Séquence</th></tr>
 <tr><td class="time">8h30</td><td><strong>Panne en direct</strong> : l'ouverture des ventes de TicketRush</td></tr>
@@ -54,7 +54,7 @@
 <tr><td class="time">16h10</td><td>Transfert vers votre entreprise, retour à chaud</td></tr>
 </table></div>
 
-<h2>Version deux jours : les ateliers</h2>
+<h2>La version deux jours : les ateliers</h2>
 <p>Chaque atelier part d'un code qui a l'air propre. L'outil vous montre ce que les autres tests ne voient pas, puis vous corrigez, seul ou avec votre IA.</p>
 <div class="table-wrap"><table>
 <tr><th>Atelier</th><th>Ce que l'outil révèle</th></tr>
@@ -69,14 +69,19 @@
 </table></div>
 
 <h2>Le dépôt</h2>
-<p>Tout le code est dans le dépôt <a href="https://github.com/Niaderwind2/ticketrush">Niaderwind2/ticketrush</a>. Deux pistes, au choix :</p>
+<p>Tout le code est dans le dépôt <a href="https://github.com/Niaderwind2/ticketrush">Niaderwind2/ticketrush</a> :</p>
+<pre><code>git clone https://github.com/Niaderwind2/ticketrush
+cd ticketrush
+docker compose up -d --build --wait</code></pre>
+<p>Deux pistes, au choix :</p>
 <div class="grid">
 <div class="card"><h3>Piste code (C#)</h3><p>SDK .NET 10 et Docker. Vous modifiez le code et ses tests : xUnit, NSubstitute, Testcontainers, Stryker.NET.</p></div>
 <div class="card"><h3>Piste boîte noire</h3><p>Docker seulement. Vous testez l'API HTTP dans le langage de votre choix : k6, Python, Java, Bash...</p></div>
 </div>
-<p>Les solutions sont dans les branches <code>lab-1-solution</code> et <code>lab-2-solution</code>. Les regarder avant d'avoir cherché, c'est se priver de l'entraînement.</p>
+<p>Dans la version deux jours, les TP 1 à 4 se font en C#. Si vous suivez la piste boîte noire, faites-les en binôme avec quelqu’un de la piste code. Les TP 5 à 7 (Playwright, k6, Toxiproxy) ne demandent pas de C#.</p>
+<p>Les solutions sont dans les branches <code>lab-1-solution</code> et <code>lab-2-solution</code>, puis <code>tp-proprietes-solution</code> et <code>tp-resilience-solution</code>. Les regarder avant d'avoir cherché, c'est se priver de l'entraînement.</p>
 
 </main>
-<footer>INF243 Stratégie de tests · MAALSI · CESI Rouen · Cas d'étude fictif.</footer>
+<footer>INF243 Stratégie de tests · MAALSI · CESI Rouen · Cas d'étude fictif · Supports conçus avec l’aide de Claude (Anthropic).</footer>
 </body>
 </html>
