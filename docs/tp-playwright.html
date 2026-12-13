@@ -24,7 +24,7 @@
 <main>
 <p class="kicker">Jour 2 · 8h50-9h45 · en binôme</p>
 <h1>TP 5 : les tests de bout en bout avec Playwright</h1>
-<p class="lead">TicketRush a désormais une page de réservation. Une IA a écrit trois tests Playwright en quelques secondes. Ils passent… parfois. Votre travail : comprendre pourquoi, et écrire des tests sur lesquels la CI peut compter.</p>
+<p class="lead">TicketRush a désormais une page de réservation. Une IA a écrit trois tests Playwright en quelques secondes. Lancés une fois, ils passent parfois. Lancés dix fois, presque tous échouent. Votre travail : comprendre pourquoi, et écrire des tests sur lesquels la CI peut compter.</p>
 
 <h2>Installer (5 min)</h2>
 <pre><code>docker compose up -d --build --wait
@@ -35,15 +35,19 @@ npx playwright install chromium</code></pre>
 
 <h2>1. Mesurer l’instabilité (10 min)</h2>
 <pre><code>npm run stabilite      # lance chaque test 10 fois</code></pre>
-<p>Combien d’échecs parmi les 30 exécutions des trois tests générés (le quatrième test, <code>reservation.spec.ts</code>, sert de référence) ? Pour chacun des trois tests de <code>tests/genere-par-ia.spec.ts</code>, trouvez la cause. Le rapport (<code>npx playwright show-report</code>) contient une capture d’écran et une trace de chaque échec.</p>
+<p>Le lancement dure environ trois minutes : chaque échec attend 15 secondes avant d’abandonner. Combien d’échecs parmi les 30 exécutions des trois tests générés (le quatrième test, <code>reservation.spec.ts</code>, sert de référence) ? Pour chacun des trois tests de <code>tests/genere-par-ia.spec.ts</code>, trouvez la cause. Le rapport (<code>npx playwright show-report</code>) contient une capture d’écran et une trace de chaque échec.</p>
 
 <h2>2. Comparer avec un test stable (5 min)</h2>
 <p>Lisez <code>tests/reservation.spec.ts</code>. Il passe 10 fois sur 10. Listez ce qu’il fait différemment.</p>
 
-<h2>3. Réparer et écrire (30 min)</h2>
-<p>Réparez les trois tests générés. Puis écrivez le parcours complet : réserver, payer, voir « Paiement accepté ». Vous pouvez enregistrer vos clics pour démarrer :</p>
-<pre><code>npm run enregistrer</code></pre>
-<p>Votre test n’est terminé que lorsque <code>npm run stabilite</code> le passe 10 fois sur 10.</p>
+<h2>3. Réparer (30 min)</h2>
+<p>Réparez les trois tests générés, avec l’IA si vous voulez, en vous inspirant du test de référence. Deux règles de TicketRush expliquent la plupart des échecs : une place réservée ne peut plus l’être, et un client ne peut pas prendre plus de 6 billets. Donnez donc à chaque exécution <strong>sa propre place et son propre client</strong>, comme le fait <code>reservation.spec.ts</code> avec <code>testInfo.repeatEachIndex</code>. Un des trois tests n’est pas instable mais faux : il échoue à chaque fois. Lequel, et pourquoi ?</p>
+<p>Un test n’est réparé que lorsque <code>npm run stabilite</code> le passe 10 fois sur 10.</p>
+
+<div class="palier avance">
+<h3>Palier avancé · Le parcours complet</h3>
+<p>Écrivez le test du parcours complet : réserver, payer, voir « Paiement accepté ». Vous pouvez enregistrer vos clics pour démarrer avec <code>npm run enregistrer</code>, puis rendre le test stable avec les mêmes règles.</p>
+</div>
 
 <div class="palier avance">
 <h3>Palier avancé · La place prise</h3>
