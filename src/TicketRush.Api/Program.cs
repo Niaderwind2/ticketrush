@@ -22,7 +22,26 @@ var db = app.Services.GetRequiredService<NpgsqlDataSource>();
 await Database.MigrateAsync(db);
 await Database.SeedDemoEventAsync(db);
 
+// La page de réservation (wwwroot/index.html), utilisée par le TP Playwright.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
+app.MapGet("/events/{eventId:int}/seats", async (int eventId) =>
+{
+    await using var cmd = db.CreateCommand("""
+        SELECT s.id, s.label, s.category,
+               EXISTS (SELECT 1 FROM reservations r WHERE r.seat_id = s.id AND r.status IN ('Held', 'Paid')) AS taken
+        FROM seats s WHERE s.event_id = $1 ORDER BY s.id
+        """);
+    cmd.Parameters.AddWithValue(eventId);
+    await using var reader = await cmd.ExecuteReaderAsync();
+    var seats = new List<object>();
+    while (await reader.ReadAsync())
+        seats.Add(new { id = reader.GetInt32(0), label = reader.GetString(1), category = reader.GetString(2), taken = reader.GetBoolean(3) });
+    return Results.Ok(seats);
+});
 
 app.MapPost("/events/{eventId:int}/reservations", async (
     int eventId,
