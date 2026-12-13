@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP 4 : les tests de contrat · Stratégie de tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">Stratégie de tests <span>· TicketRush</span></a>
+<a href="index.html">Accueil</a>
+<a href="contexte.html">TicketRush</a>
+<a href="tp-tdd-ia.html">TDD avec l’IA</a>
+<a href="lab-2.html">Mutation</a>
+<a href="tp-proprietes.html">Propriétés</a>
+<a href="tp-contrat.html" aria-current="page">Contrat</a>
+<a href="tp-playwright.html">Playwright</a>
+<a href="tp-charge.html">Charge</a>
+<a href="tp-resilience.html">Résilience</a>
+<a href="jeu-budget-ci.html">Jeu du budget CI</a>
+<a href="trame.html">Trame</a>
+</nav></header>
+<main>
+<p class="kicker">Jour 1 · 13h50-14h50 · en binôme</p>
+<h1>TP 4 : les tests de contrat avec Pact</h1>
+<p class="lead">L’application mobile de TicketRush appelle l’API. Les deux sont maintenues par deux équipes différentes, dans deux dépôts différents. Comment l’équipe API sait-elle qu’elle va casser l’application, avant de livrer ?</p>
+
+<h2>Le principe</h2>
+<ul>
+<li><strong>L’équipe mobile</strong> (le consommateur) écrit des tests qui décrivent ce qu’elle attend de l’API : telle requête, telle réponse, avec tels champs. Pact les exécute contre un faux serveur et en tire un <strong>contrat</strong>, un fichier JSON.</li>
+<li><strong>L’équipe API</strong> (le fournisseur) rejoue ce contrat contre la vraie API. Si une réponse ne correspond plus, le test échoue chez elle, avant la mise en production.</li>
+</ul>
+<p>Dans la vraie vie, le contrat passe d’un dépôt à l’autre par un serveur, le Pact Broker. Ici, tout est dans le même dépôt pour simplifier.</p>
+
+<h2>1. Faire tourner (10 min)</h2>
+<pre><code>dotnet test tests/TicketRush.ContractTests</code></pre>
+<p>Lisez dans l’ordre : <code>clients/TicketRush.Mobile/TicketRushClient.cs</code> (le code de l’application), <code>tests/TicketRush.ContractTests/MobileAppConsumerTests.cs</code> (ses attentes), puis le contrat produit : <code>pacts/AppMobile-TicketRushApi.json</code>. Quels champs de la réponse l’application utilise-t-elle vraiment ?</p>
+
+<h2>2. Le renommage (15 min)</h2>
+<p>Un collègue de l’équipe API a renommé un champ pour l’aligner sur le prestataire de paiement. Il a mis à jour ses tests, et tout est vert chez lui.</p>
+<pre><code>git checkout api-v2
+dotnet test tests/TicketRush.UnitTests
+dotnet test tests/TicketRush.IntegrationTests
+dotnet test tests/TicketRush.ContractTests</code></pre>
+<p>Quelle suite voit le problème ? Que verrait un utilisateur de l’application mobile si on livrait cette version ? Revenez ensuite sur <code>main</code> : <code>git checkout main</code>.</p>
+
+<h2>3. Étendre le contrat (25 min)</h2>
+<p>L’application mobile a besoin du paiement : <code>POST /reservations/{id}/pay</code>. Ajoutez à <code>TicketRushClient</code> une méthode <code>PayAsync</code>, puis le test consommateur qui décrit la réponse attendue (le statut passe à <code>Paid</code>). Relancez le test fournisseur : il faudra lui apprendre un nouvel état (« la réservation X est en attente de paiement »).</p>
+
+<div class="palier avance">
+<h3>Palier avancé · Le paiement refusé</h3>
+<p>Le prestataire refuse les montants supérieurs à 1 000 €. Décrivez dans le contrat ce que l’application attend dans ce cas (code 402 et un message d’erreur), et vérifiez que l’API le respecte.</p>
+</div>
+</main>
+</body>
+</html>

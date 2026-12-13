@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP 7 : les tests de résilience · Stratégie de tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">Stratégie de tests <span>· TicketRush</span></a>
+<a href="index.html">Accueil</a>
+<a href="contexte.html">TicketRush</a>
+<a href="tp-tdd-ia.html">TDD avec l’IA</a>
+<a href="lab-2.html">Mutation</a>
+<a href="tp-proprietes.html">Propriétés</a>
+<a href="tp-contrat.html">Contrat</a>
+<a href="tp-playwright.html">Playwright</a>
+<a href="tp-charge.html">Charge</a>
+<a href="tp-resilience.html" aria-current="page">Résilience</a>
+<a href="jeu-budget-ci.html">Jeu du budget CI</a>
+<a href="trame.html">Trame</a>
+</nav></header>
+<main>
+<p class="kicker">Jour 2 · 10h50-11h40 · en binôme</p>
+<h1>TP 7 : les tests de résilience avec Toxiproxy</h1>
+<p class="lead">Le prestataire de paiement est un service externe. Un jour, il sera lent ; un autre jour, il ne répondra plus. Que fait TicketRush ce jour-là ?</p>
+
+<h2>Le principe</h2>
+<p>Toxiproxy se place entre l’API et le prestataire de paiement (voir <code>compose.yaml</code>). Par défaut, il laisse tout passer. On peut lui demander d’ajouter de la latence, de couper la connexion ou de ne plus rien transmettre. On observe alors le comportement de l’application, comme le ferait une équipe SRE avant une mise en production.</p>
+
+<h2>1. Observer (15 min)</h2>
+<p>Réservez une place sur <a href="http://localhost:8080">http://localhost:8080</a>, puis déclenchez une panne avant de cliquer sur « Payer ». Testez les trois pannes :</p>
+<pre><code>./scripts/panne-paiement.sh lent      # ou .ps1 sous Windows
+./scripts/panne-paiement.sh coupe
+./scripts/panne-paiement.sh muet
+./scripts/panne-paiement.sh normal    # pour revenir à la normale</code></pre>
+<p>Pour chaque panne, notez ce que voit l’utilisateur, combien de temps il attend, et dans quel état se trouve sa réservation ensuite.</p>
+
+<h2>2. Décider du comportement attendu (10 min)</h2>
+<p>Que devrait faire TicketRush quand le paiement ne répond pas ? Combien de temps attendre ? Faut-il réessayer automatiquement ? Attention : réessayer un paiement, c’est peut-être débiter le client deux fois.</p>
+
+<h2>3. Tester et corriger (25 min)</h2>
+<p>Le comportement attendu par l’équipe : l’API répond en moins de 5 secondes par un code 503, et la réservation reste en attente de paiement. Le test existe :</p>
+<pre><code>./scripts/test-resilience.sh</code></pre>
+<p>Il échoue. Faites-le passer, à la main ou avec l’IA, sans modifier le test. Indices : <code>HttpClient.Timeout</code> dans <code>Program.cs</code>, et <code>HttpPaymentGateway.cs</code>.</p>
+
+<div class="palier avance">
+<h3>Palier avancé · Un test automatique</h3>
+<p>Transformez le script en test xUnit avec <code>Testcontainers.Toxiproxy</code> : un conteneur PostgreSQL, un conteneur Toxiproxy, et la panne déclenchée depuis le test.</p>
+</div>
+</main>
+</body>
+</html>
