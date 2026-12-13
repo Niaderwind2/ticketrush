@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap");
 :root {
   --bg: #fbfaf7; --surface: #ffffff; --ink: #1d1f24; --muted: #5b6170; --line: #e3e1da;
   --accent: #c2410c; --accent-soft: #fff1e8; --ok: #15803d; --ok-soft: #e9f7ee; --ko: #b91c1c; --ko-soft: #fdecec;
@@ -70,3 +71,34 @@ footer { max-width: 1040px; margin: 0 auto; padding: 1rem; color: var(--muted); 
   main { max-width: none; padding: 0; }
   h2 { break-before: auto; } .card, .constraint, .palier { break-inside: avoid; }
 }
+
+/* ---- charte CESI : jaune #fbe315, noir #111, titres Barlow Condensed en capitales, cadres à angles droits ---- */
+:root { --y: #fbe315; --ink: #111111; --bg: #ffffff; --muted: #646464; --line: #d9d9d3; --accent: #111111; --accent-soft: #fff7c2;
+  --code-bg: #f3f3ef; --radius: 0; --disp: "Barlow Condensed", "Inter", sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --ink: #f2f2ee; --bg: #121212; --surface: #1b1b1b; --muted: #a8a8a2; --line: #3a3a36;
+  --accent: #fbe315; --accent-soft: #2f2b0c; --code-bg: #242422; } }
+body { border-left: 10px solid var(--y); }
+h1, h2, h3 { font-family: var(--disp); font-weight: 800; text-transform: uppercase; letter-spacing: 0; }
+h1 { font-size: 2.6rem; line-height: 1; }
+h1::after { content: ""; display: inline-block; width: .6em; height: .11em; background: var(--y); margin-left: .14em; }
+h2 { font-size: 1.75rem; border-top: none; padding-top: 0; border-left: 8px solid var(--y); padding-left: .6rem; }
+h3 { font-size: 1.25rem; }
+a { color: var(--ink); text-decoration-color: var(--y); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+header.top { border-bottom: 3px solid var(--y); }
+header.top .brand { font-family: var(--disp); font-size: 1.3rem; text-transform: uppercase; }
+header.top .brand span { color: var(--ink); background: var(--y); padding: 0 .2em; }
+header.top nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--y); }
+.kicker { color: var(--muted); letter-spacing: .14em; }
+.card { border: 2px solid var(--ink); }
+.card.accent { border-left: 8px solid var(--y); }
+a.card:hover { border-color: var(--ink); background: var(--accent-soft); }
+.callout { background: var(--y); color: #111; }
+.callout a, .callout code { color: #111; }
+.callout code { background: rgba(255,255,255,.55); }
+.callout.ok, .callout.ko { color: var(--ink); }
+.callout.ok { border-left: 8px solid var(--ok); } .callout.ko { border-left: 8px solid var(--ko); }
+pre { border-left: 6px solid var(--y); }
+th { color: var(--ink); font-family: var(--disp); font-size: 1rem; font-weight: 800; border-bottom: 3px solid var(--ink); }
+.statement::before { border-radius: 0; background: var(--y); color: #111; }
+.constraint { border-color: var(--ink); }
+.palier.expert { border-color: var(--y); } .palier.avance { border-color: var(--ink); }

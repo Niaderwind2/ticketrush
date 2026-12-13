@@ -46,12 +46,19 @@ dotnet test tests/TicketRush.ContractTests</code></pre>
 <p>Quelle suite voit le problème ? Que verrait un utilisateur de l’application mobile si on livrait cette version ? Revenez ensuite sur <code>main</code> : <code>git checkout main</code>.</p>
 
 <h2>3. Étendre le contrat (25 min)</h2>
-<p>L’application mobile a besoin du paiement : <code>POST /reservations/{id}/pay</code>. Ajoutez à <code>TicketRushClient</code> une méthode <code>PayAsync</code>, puis le test consommateur qui décrit la réponse attendue (le statut passe à <code>Paid</code>). Relancez le test fournisseur : il faudra lui apprendre un nouvel état (« la réservation X est en attente de paiement »).</p>
+<p>L’application mobile a besoin du paiement : <code>POST /reservations/{id}/pay</code>. Ajoutez à <code>TicketRushClient</code> une méthode <code>PayAsync</code>, puis le test consommateur qui décrit la réponse attendue (le statut passe à <code>Paid</code>). Relancez le test fournisseur : il faudra lui apprendre un nouvel état (« la réservation X est en attente de paiement »), dans la classe <code>ProviderStatesFilter</code> de <code>ApiProviderTests.cs</code>, sur le modèle de l’état existant.</p>
+<p>Le fichier <code>pacts/AppMobile-TicketRushApi.json</code> est régénéré à chaque lancement des tests consommateur. Committez-le avec vos tests : c’est lui que l’équipe API vérifie.</p>
 
 <div class="palier avance">
 <h3>Palier avancé · Le paiement refusé</h3>
 <p>Le prestataire refuse les montants supérieurs à 1 000 €. Décrivez dans le contrat ce que l’application attend dans ce cas (code 402 et un message d’erreur), et vérifiez que l’API le respecte.</p>
 </div>
+<div class="palier expert">
+<h3>Défi · Fini avant les autres ?</h3>
+<p>En entreprise, les contrats passent par un Pact Broker, et la commande <code>can-i-deploy</code> dit si une version peut partir en production. Expliquez ce qu’elle vérifie, et à quel étage de votre CI vous la placeriez.</p>
+<p>Cet outil ou cette notion n’a pas été vu en cours, et c’est voulu : en entreprise, vous rencontrerez sans cesse des outils qu’aucun cours ne vous a montrés. Point de départ : <a href="https://docs.pact.io/pact_broker/can_i_deploy">la documentation de Pact</a>.</p>
+</div>
 </main>
+<footer>INF243 Stratégie de tests · MAALSI · CESI Rouen · Cas d'étude fictif · Supports conçus avec l’aide de Claude (Anthropic).</footer>
 </body>
 </html>

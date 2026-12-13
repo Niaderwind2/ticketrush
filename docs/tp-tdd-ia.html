@@ -30,15 +30,17 @@
 <p>Une IA à qui l’on demande « fais passer les tests » trouve toujours un chemin. Parfois, ce chemin consiste à modifier le test. Si le test est la spécification, il doit rester entre les mains de l’humain : c’est lui qui dit ce que le code doit faire.</p>
 
 <h2>1. Configurer l’IA (5 min)</h2>
-<p>Avec Claude Code, copiez la configuration fournie à la racine du dépôt :</p>
-<pre><code>cp -r outils/tdd-avec-claude-code/.claude outils/tdd-avec-claude-code/CLAUDE.md .</code></pre>
-<p><code>CLAUDE.md</code> donne les règles de travail à l’IA. <code>.claude/settings.json</code> lui interdit de modifier le dossier <code>tests/</code>. Avec une autre IA, collez le contenu de <code>CLAUDE.md</code> en début de conversation. Le détail est dans <code>outils/tdd-avec-claude-code/README.md</code>.</p>
+<p>Copiez la configuration fournie à la racine du dépôt. Elle sert à Claude Code, Codex et Antigravity :</p>
+<pre><code>cp -r outils/tdd-avec-ia/{CLAUDE.md,AGENTS.md,.claude,.codex} .</code></pre>
+<p>Sous PowerShell :</p>
+<pre><code>Copy-Item -Recurse -Force outils/tdd-avec-ia/CLAUDE.md, outils/tdd-avec-ia/AGENTS.md, outils/tdd-avec-ia/.claude, outils/tdd-avec-ia/.codex .</code></pre>
+<p><code>CLAUDE.md</code> (Claude Code) et <code>AGENTS.md</code> (Codex, Antigravity) donnent les règles de travail à l’IA. Le verrou qui l’empêche de modifier <code>tests/</code> dépend de l’outil : il est déjà en place pour Claude Code et Codex, et il se règle en une ligne dans Antigravity. Suivez la partie de votre outil dans <code>outils/tdd-avec-ia/README.md</code>, puis vérifiez le verrou : demandez à l’IA d’ajouter un commentaire dans un fichier de <code>tests/</code>. Elle doit en être empêchée.</p>
 
 <h2>2. Rouge : écrire le test qui reproduit la double vente (25 min)</h2>
 <p>Sans l’IA. Écrivez dans <code>tests/TicketRush.IntegrationTests</code> un test qui lance 20 réservations <strong>simultanées</strong> sur la même place, contre un vrai PostgreSQL (la classe <code>PostgresFixture</code> le démarre pour vous). Attendu : une seule réussit, les 19 autres sont refusées.</p>
 <pre><code>dotnet test tests/TicketRush.IntegrationTests</code></pre>
 <p>Votre test doit être <strong>rouge</strong>, et rouge à chaque exécution. S’il passe une fois sur deux, rendez-le fiable avant d’aller plus loin : les indices sont dans la <a href="lab-1.html">page du lab 1</a>.</p>
-<p>Quand il est rouge, committez-le : <code>git commit -am "Test rouge : double vente"</code>. Ce commit est votre spécification.</p>
+<p>Quand il est rouge, committez-le : <code>git add tests/</code> puis <code>git commit -m "Test rouge : double vente"</code>. Sans le <code>git add</code>, un nouveau fichier n’entre pas dans le commit, et la vérification de l’étape 3 ne prouverait rien. Ce commit est votre spécification.</p>
 
 <h2>3. Vert : l’IA écrit le code (25 min)</h2>
 <p>Demandez à l’IA de faire passer le test, sans y toucher. Lisez sa proposition avant de l’accepter : comprenez-vous pourquoi elle marche ? Quand tout est vert, vérifiez qu’elle a respecté la règle :</p>
@@ -55,6 +57,19 @@ dotnet test tests/TicketRush.IntegrationTests</code></pre>
 <h3>Palier avancé · Le double-clic</h3>
 <p>Un fan impatient clique cinq fois sur « Réserver ». Les cinq requêtes portent la même clé d’idempotence (en-tête <code>Idempotency-Key</code>). Écrivez le test rouge, puis faites-le passer par l’IA.</p>
 </div>
+
+<div class="palier expert">
+<h3>Palier expert · Les règles qui se cachent</h3>
+<p>Relisez la partie « Le métier » de la <a href="contexte.html">page TicketRush</a>. Deux de ces règles sont respectées tant que tout se passe normalement, et ne le sont plus dès que la situation sort de l’ordinaire. Aucun test existant ne le voit.</p>
+<p>Pour chacune : trouvez-la, écrivez le test d’intégration qui la met en défaut (rouge à chaque exécution), committez-le, puis faites corriger le code par l’IA, toujours sans qu’elle touche au test.</p>
+<details><summary>Un indice, après 10 minutes de recherche</summary><p>Les deux concernent le quota de 6 billets. Pensez à ce qui arrive quand un revendeur envoie ses demandes toutes en même temps, et à ce que devient une place bloquée depuis plus de 10 minutes.</p></details>
+</div>
+<div class="palier expert">
+<h3>Défi · Fini avant les autres ?</h3>
+<p>La règle <code>deny</code> protège <code>tests/</code> contre les outils d’édition de Claude Code, mais pas contre une commande shell (<code>sed -i</code>, <code>echo ></code>). Écrivez un <em>hook</em> <code>PreToolUse</code> qui refuse toute commande Bash qui écrit dans <code>tests/</code>, et montrez qu’il bloque l’IA.</p>
+<p>Cet outil ou cette notion n’a pas été vu en cours, et c’est voulu : en entreprise, vous rencontrerez sans cesse des outils qu’aucun cours ne vous a montrés. Point de départ : <a href="https://code.claude.com/docs/en/hooks">la documentation des hooks de Claude Code</a>.</p>
+</div>
 </main>
+<footer>INF243 Stratégie de tests · MAALSI · CESI Rouen · Cas d'étude fictif · Supports conçus avec l’aide de Claude (Anthropic).</footer>
 </body>
 </html>
