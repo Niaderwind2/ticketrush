@@ -81,6 +81,7 @@ public class ConcurrencyTests(PostgresFixture pg) : IClassFixture&lt;PostgresFix
 }</code></pre>
 <pre><code>dotnet test tests/TicketRush.IntegrationTests</code></pre>
 <p>Votre test doit être <strong>rouge</strong>, et rouge à chaque exécution : lancez-le trois fois. Plus de détails dans la <a href="lab-1.html">page du lab 1</a>.</p>
+<p><strong>Rouge pour la bonne raison ?</strong> Regardez combien de cas échouent, et lesquels. Si un seul échoue, toujours le premier, votre test ne voit la double vente que pendant le démarrage de l’API : il sera vert une fois sur deux. C’est ce que produit souvent un test écrit par l’IA qui passe par l’API HTTP. Revenez au squelette, qui appelle directement le service.</p>
 <p>Quand il est rouge, committez-le : <code>git add tests/</code> puis <code>git commit -m "Test rouge : double vente"</code>. Sans le <code>git add</code>, un nouveau fichier n’entre pas dans le commit, et la vérification de l’étape 3 ne prouverait rien. Ce commit est votre spécification.</p>
 
 <h2>3. Vert : l’IA écrit le code (25 min)</h2>
