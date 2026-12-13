@@ -42,7 +42,7 @@ public sealed class ReservationService(IReservationRepository repo, IPaymentGate
         if (reservation.Status == ReservationStatus.Cancelled || IsExpired(reservation))
             throw new HoldExpiredException(reservationId);
 
-        await payments.ChargeAsync(reservationId, reservation.PriceCents, reservation.CustomerId);
+        await payments.ChargeAsync(reservationId, reservation.AmountCents, reservation.CustomerId);
         await repo.UpdateStatusAsync(reservationId, ReservationStatus.Paid);
         return reservation with { Status = ReservationStatus.Paid };
     }

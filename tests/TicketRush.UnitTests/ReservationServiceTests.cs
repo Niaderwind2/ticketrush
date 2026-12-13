@@ -32,7 +32,7 @@ public class ReservationServiceTests
         var reservation = await _service.ReserveAsync(new ReserveCommand(1, 1, "alice", Tariff.Plein));
 
         Assert.Equal(ReservationStatus.Held, reservation.Status);
-        Assert.Equal(6500, reservation.PriceCents);
+        Assert.Equal(6500, reservation.AmountCents);
         await _repo.Received(1).InsertAsync(Arg.Any<NewReservation>());
     }
 
@@ -95,7 +95,7 @@ public class ReservationServiceTests
         var paid = await _service.PayAsync(held.Id);
 
         Assert.Equal(ReservationStatus.Paid, paid.Status);
-        await _payments.Received(1).ChargeAsync(held.Id, held.PriceCents, "alice");
+        await _payments.Received(1).ChargeAsync(held.Id, held.AmountCents, "alice");
         await _repo.Received(1).UpdateStatusAsync(held.Id, ReservationStatus.Paid);
     }
 

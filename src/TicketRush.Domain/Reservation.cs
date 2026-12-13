@@ -11,7 +11,7 @@ public sealed record Reservation(
     string CustomerId,
     Tariff Tariff,
     ReservationStatus Status,
-    int PriceCents,
+    int AmountCents,
     DateTimeOffset HeldAt,
     string? IdempotencyKey);
 
