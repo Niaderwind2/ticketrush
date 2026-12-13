@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP 1 : le TDD avec l’IA · Stratégie de tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">Stratégie de tests <span>· TicketRush</span></a>
+<a href="index.html">Accueil</a>
+<a href="contexte.html">TicketRush</a>
+<a href="tp-tdd-ia.html" aria-current="page">TDD avec l’IA</a>
+<a href="lab-2.html">Mutation</a>
+<a href="tp-proprietes.html">Propriétés</a>
+<a href="tp-contrat.html">Contrat</a>
+<a href="tp-playwright.html">Playwright</a>
+<a href="tp-charge.html">Charge</a>
+<a href="tp-resilience.html">Résilience</a>
+<a href="jeu-budget-ci.html">Jeu du budget CI</a>
+<a href="trame.html">Trame</a>
+</nav></header>
+<main>
+<p class="kicker">Jour 1 · 9h25-10h40 · en binôme</p>
+<h1>TP 1 : le TDD avec l’IA</h1>
+<p class="lead">Ce matin, TicketRush a vendu 25 places deux fois, avec des tests tous verts. Vous allez corriger ce bug en TDD, avec une règle simple : <strong>vous écrivez le test, l’IA écrit le code, et elle n’a pas le droit de toucher au test.</strong></p>
+
+<h2>Pourquoi cette règle</h2>
+<p>Une IA à qui l’on demande « fais passer les tests » trouve toujours un chemin. Parfois, ce chemin consiste à modifier le test. Si le test est la spécification, il doit rester entre les mains de l’humain : c’est lui qui dit ce que le code doit faire.</p>
+
+<h2>1. Configurer l’IA (5 min)</h2>
+<p>Avec Claude Code, copiez la configuration fournie à la racine du dépôt :</p>
+<pre><code>cp -r outils/tdd-avec-claude-code/.claude outils/tdd-avec-claude-code/CLAUDE.md .</code></pre>
+<p><code>CLAUDE.md</code> donne les règles de travail à l’IA. <code>.claude/settings.json</code> lui interdit de modifier le dossier <code>tests/</code>. Avec une autre IA, collez le contenu de <code>CLAUDE.md</code> en début de conversation. Le détail est dans <code>outils/tdd-avec-claude-code/README.md</code>.</p>
+
+<h2>2. Rouge : écrire le test qui reproduit la double vente (25 min)</h2>
+<p>Sans l’IA. Écrivez dans <code>tests/TicketRush.IntegrationTests</code> un test qui lance 20 réservations <strong>simultanées</strong> sur la même place, contre un vrai PostgreSQL (la classe <code>PostgresFixture</code> le démarre pour vous). Attendu : une seule réussit, les 19 autres sont refusées.</p>
+<pre><code>dotnet test tests/TicketRush.IntegrationTests</code></pre>
+<p>Votre test doit être <strong>rouge</strong>, et rouge à chaque exécution. S’il passe une fois sur deux, rendez-le fiable avant d’aller plus loin : les indices sont dans la <a href="lab-1.html">page du lab 1</a>.</p>
+<p>Quand il est rouge, committez-le : <code>git commit -am "Test rouge : double vente"</code>. Ce commit est votre spécification.</p>
+
+<h2>3. Vert : l’IA écrit le code (25 min)</h2>
+<p>Demandez à l’IA de faire passer le test, sans y toucher. Lisez sa proposition avant de l’accepter : comprenez-vous pourquoi elle marche ? Quand tout est vert, vérifiez qu’elle a respecté la règle :</p>
+<pre><code>git diff HEAD -- tests/     # doit être vide</code></pre>
+
+<h2>4. Et sur deux serveurs ? (10 min)</h2>
+<p>En production, TicketRush tourne sur plusieurs serveurs. Récupérez le test que l’équipe d’exploitation vient d’écrire, et relancez :</p>
+<pre><code>git fetch
+git checkout origin/tp1-deux-instances -- tests/TicketRush.IntegrationTests/DeuxInstancesTests.cs
+dotnet test tests/TicketRush.IntegrationTests</code></pre>
+<p>Ce test démarre <strong>deux processus</strong> de l’API sur la même base. Votre correction tient-elle ? Si elle échoue, expliquez pourquoi en une phrase, puis corrigez : toujours sans toucher aux tests.</p>
+
+<div class="palier avance">
+<h3>Palier avancé · Le double-clic</h3>
+<p>Un fan impatient clique cinq fois sur « Réserver ». Les cinq requêtes portent la même clé d’idempotence (en-tête <code>Idempotency-Key</code>). Écrivez le test rouge, puis faites-le passer par l’IA.</p>
+</div>
+</main>
+</body>
+</html>

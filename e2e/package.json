@@ -1,0 +1,13 @@
+{
+  "name": "ticketrush-e2e",
+  "private": true,
+  "description": "Tests de bout en bout de la page de réservation TicketRush (TP Playwright)",
+  "scripts": {
+    "test": "playwright test",
+    "stabilite": "playwright test --repeat-each=10 --reporter=line",
+    "enregistrer": "playwright codegen http://localhost:8080"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}

@@ -5,7 +5,7 @@ on:
   push:
   pull_request:
   schedule:
-    - cron: "0 2 * * *"   # mutation testing chaque nuit
+    - cron: "0 2 * * *"   # mutation testing et test de charge chaque nuit
   workflow_dispatch:
 
 jobs:
@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: "10.0.x" }
       - run: dotnet test tests/TicketRush.IntegrationTests --logger "console;verbosity=normal"
+      - name: Tests de contrat (l'API respecte-t-elle ce qu'attend l'application mobile ?)
+        run: dotnet test tests/TicketRush.ContractTests --logger "console;verbosity=normal"
 
   mutation:
     name: 3. Mutation testing (la nuit, ou à la demande)
@@ -43,3 +45,13 @@ jobs:
         with:
           name: rapport-mutation
           path: tests/TicketRush.UnitTests/StrykerOutput/**/reports/*.html
+
+  charge:
+    name: 4. Test de charge avec k6 (la nuit, ou à la demande)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait
+      # k6 échoue si le seuil n'est pas tenu : 95 % des réservations en moins de 500 ms.
+      - run: docker compose --profile charge run --rm k6

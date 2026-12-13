@@ -10,7 +10,7 @@ step() {
 echo "Vérification du poste pour TicketRush"
 step "Git installé" "Installez Git" git --version
 step "Docker démarré" "Lancez Docker et attendez qu'il soit prêt" docker info
-step "Téléchargement des images" "Vérifiez votre connexion, puis relancez" sh -c "docker compose pull db && docker pull grafana/k6:latest"
+step "Téléchargement des images" "Vérifiez votre connexion, puis relancez" sh -c "docker compose pull db toxiproxy && docker pull grafana/k6:latest"
 step "Construction et démarrage de TicketRush" "Envoyez la sortie de 'docker compose up --build' au formateur" docker compose up -d --build --wait
 step "L'API répond" "Le port 8080 est peut-être déjà utilisé" curl -fsS http://localhost:8080/health
 if command -v dotnet >/dev/null; then
