@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le jeu du budget CI · Stratégie de tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">Stratégie de tests <span>· TicketRush</span></a>
+<a href="index.html">Accueil</a>
+<a href="contexte.html">TicketRush</a>
+<a href="tp-tdd-ia.html">TDD avec l’IA</a>
+<a href="lab-2.html">Mutation</a>
+<a href="tp-proprietes.html">Propriétés</a>
+<a href="tp-contrat.html">Contrat</a>
+<a href="tp-playwright.html">Playwright</a>
+<a href="tp-charge.html">Charge</a>
+<a href="tp-resilience.html">Résilience</a>
+<a href="jeu-budget-ci.html" aria-current="page">Jeu du budget CI</a>
+<a href="trame.html">Trame</a>
+</nav></header>
+<main>
+<p class="kicker">Jour 2 · 13h00-14h50 · en équipe</p>
+<h1>Le jeu du budget CI</h1>
+<p class="lead">Votre équipe écrit la stratégie de test de TicketRush, avec l’aide de l’IA. Puis le formateur livre huit modifications, préparées à l’avance. Certaines cachent un bug. Votre pipeline les attrapera-t-il ?</p>
+
+<h2>1. Écrire la stratégie avec l’IA (40 min)</h2>
+<p>L’IA peut rédiger une stratégie de test en une minute. Elle sera générique : elle ne connaît ni vos risques, ni vos incidents, ni votre budget. Votre travail, c’est de lui donner le bon contexte et d’exiger le bon rendu.</p>
+<ul>
+<li><strong>Le contexte</strong> : le métier (une billetterie, des pics de vente), les incidents d’hier (double vente, quota, paiement), l’architecture (API sur plusieurs serveurs, base partagée, application mobile, prestataire de paiement), et le budget de CI ci-dessous.</li>
+<li><strong>Le rendu</strong> : la liste des risques classés, les suites retenues pour chaque pipeline avec leur justification, et ce que vous choisissez de ne pas tester.</li>
+</ul>
+<p>Rendu attendu : la stratégie (une page) et votre <strong>fiche de pipeline</strong>, à remettre au formateur à 13h40.</p>
+
+<h2>2. Le menu des suites</h2>
+<table>
+<thead><tr><th>Suite</th><th>Ce qu’elle vérifie</th><th>Coût en CI</th></tr></thead>
+<tbody>
+<tr><td>Unitaires</td><td>Les règles métier, avec des exemples</td><td>1 min</td></tr>
+<tr><td>Propriétés</td><td>Les règles métier, sur des centaines de cas générés</td><td>1 min</td></tr>
+<tr><td>Mutation</td><td>La qualité des tests unitaires (score minimal : 85 %)</td><td>10 min</td></tr>
+<tr><td>Intégration</td><td>L’API avec un vrai PostgreSQL, y compris sur deux serveurs</td><td>4 min</td></tr>
+<tr><td>Contrat</td><td>Ce que l’application mobile attend de l’API</td><td>2 min</td></tr>
+<tr><td>Bout en bout</td><td>Le parcours de réservation dans un navigateur</td><td>8 min</td></tr>
+<tr><td>Charge</td><td>300 fans pendant 30 secondes, p95 sous 500 ms</td><td>12 min</td></tr>
+<tr><td>Résilience</td><td>Le comportement quand le paiement tombe en panne</td><td>5 min</td></tr>
+</tbody>
+</table>
+
+<h2>3. Les règles</h2>
+<ul>
+<li><strong>Pipeline de PR</strong> : 10 minutes au maximum. Il tourne sur chaque modification, avant la fusion.</li>
+<li><strong>Pipeline de nuit</strong> : 20 minutes au maximum. Il tourne après la fusion, avant la mise en production du lendemain matin.</li>
+<li>Une suite peut figurer dans les deux pipelines, mais elle compte dans chaque budget.</li>
+<li>Un bug attrapé en PR rapporte <strong>3 points</strong>. Attrapé la nuit, <strong>1 point</strong> : il a été fusionné, mais pas livré. Un bug qui atteint la production fait perdre autant de points que sa gravité.</li>
+</ul>
+
+<h2>4. La livraison (50 min)</h2>
+<p>Le formateur présente les modifications une par une, comme une PR : un titre, une description, le diff. Avant chaque révélation, chaque équipe peut parier : « notre pipeline l’attrape » ou « il passe ». Les résultats ont été mesurés en faisant réellement tourner chaque suite sur chaque modification.</p>
+</main>
+</body>
+</html>
