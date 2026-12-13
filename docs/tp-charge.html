@@ -45,16 +45,21 @@ docker compose --profile charge run --rm k6</code></pre>
 <p>Comparez avec la référence. Lisez le correctif (<code>git diff main -- src</code>) et expliquez ce qui se passe quand 300 fans arrivent en même temps.</p>
 
 <h2>3. Votre propre scénario (25 min)</h2>
-<p>Revenez sur <code>main</code>. Écrivez <code>k6/parcours-complet.js</code> : chaque fan consulte le plan de salle (<code>GET /events/1/seats</code>), réserve une place libre, puis paie. Choisissez vos seuils et justifiez-les : qu’est-ce qu’un utilisateur trouve trop lent ?</p>
+<p>Revenez sur <code>main</code> et reconstruisez l’application, sinon vous mesurez encore le verrou global :</p>
+<pre><code>git checkout main
+docker compose up -d --build --wait
+curl -X POST http://localhost:8080/admin/reset</code></pre>
+<p>Complétez <code>k6/parcours-complet.js</code> : le squelette consulte déjà le plan de salle et choisit une place libre. Il vous reste à réserver, puis à payer (TODO 1), et à choisir vos seuils en les justifiant (TODO 2) : qu’est-ce qu’un utilisateur trouve trop lent sur le plan, la réservation, le paiement ? Il n’y a que 200 places : après quelques secondes, la salle est pleine et les fans repartent sans billet. C’est normal.</p>
 <pre><code>docker compose --profile charge run --rm k6 run /scripts/parcours-complet.js</code></pre>
+<p>Après votre scénario, <code>/admin/stats</code> peut montrer des places vendues plusieurs fois : c’est la double vente du jour 1, qui n’est pas corrigée sur <code>main</code>.</p>
 
 <div class="palier avance">
 <h3>Palier avancé · Le point de rupture</h3>
-<p>Remplacez les 300 fans par une montée progressive jusqu’à 2 000. À partir de combien l’API décroche-t-elle ? Quelle ressource sature en premier ? Indice : regardez <code>Maximum Pool Size</code> dans <code>compose.yaml</code>.</p>
+<p>Remplacez les 300 fans par une montée progressive jusqu’à 2 000. À partir de combien l’API décroche-t-elle ? Quelle ressource sature en premier ? Indice : pendant le test, lancez <code>docker stats</code> dans un autre terminal. Sur un portable, k6, l’API et la base se partagent le même processeur : que mesurez-vous vraiment ?</p>
 </div>
 <div class="palier expert">
 <h3>Défi · Fini avant les autres ?</h3>
-<p>Votre scénario doit protéger TicketRush toutes les nuits. Branchez-le sur le job <code>charge</code> de <code>.github/workflows/ci.yml</code>, qui ne tourne que la nuit (<code>schedule</code>), et faites-le échouer volontairement une fois en baissant un seuil, pour voir la CI passer au rouge.</p>
+<p>Votre scénario doit protéger TicketRush toutes les nuits. Branchez-le sur le job <code>charge</code> de <code>.github/workflows/ci.yml</code>, qui ne tourne que la nuit (<code>schedule</code>), et faites-le échouer volontairement une fois en baissant un seuil, pour voir la CI passer au rouge. Il vous faut pour cela un fork du dépôt, avec GitHub Actions activé, et un lancement à la main du workflow (onglet Actions, « Run workflow »).</p>
 <p>Cet outil ou cette notion n’a pas été vu en cours, et c’est voulu : en entreprise, vous rencontrerez sans cesse des outils qu’aucun cours ne vous a montrés. Point de départ : <a href="https://docs.github.com/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule">la documentation de GitHub Actions</a>.</p>
 </div>
 </main>
