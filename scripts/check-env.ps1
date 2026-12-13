@@ -11,7 +11,7 @@ Set-Location (Join-Path $PSScriptRoot "..")
 Write-Host "Vérification du poste pour TicketRush"
 Step "Git installé" { git --version } "Installez Git : https://git-scm.com"
 Step "Docker démarré" { docker info } "Lancez Docker Desktop (ou Rancher Desktop) et attendez qu'il soit prêt"
-Step "Téléchargement des images (quelques minutes la première fois)" { docker compose pull db; docker pull grafana/k6:latest } "Vérifiez votre connexion, puis relancez"
+Step "Téléchargement des images (quelques minutes la première fois)" { docker compose pull db toxiproxy; docker pull grafana/k6:latest } "Vérifiez votre connexion, puis relancez"
 Step "Construction et démarrage de TicketRush" { docker compose up -d --build --wait } "Envoyez la sortie de 'docker compose up --build' au formateur"
 Step "L'API répond" { Invoke-RestMethod http://localhost:8080/health } "Le port 8080 est peut-être déjà utilisé sur votre poste"
 $hasDotnet = $null -ne (Get-Command dotnet -ErrorAction SilentlyContinue)
