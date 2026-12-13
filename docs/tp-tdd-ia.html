@@ -80,9 +80,9 @@ public class ConcurrencyTests(PostgresFixture pg) : IClassFixture&lt;PostgresFix
     }
 }</code></pre>
 <pre><code>dotnet test tests/TicketRush.IntegrationTests</code></pre>
-<p>Votre test doit être <strong>rouge</strong>, et rouge à chaque exécution : lancez-le trois fois. Plus de détails dans la <a href="lab-1.html">page du lab 1</a>.</p>
-<p><strong>Rouge pour la bonne raison ?</strong> Regardez combien de cas échouent, et lesquels. Si un seul échoue, toujours le premier, votre test ne voit la double vente que pendant le démarrage de l’API : il sera vert une fois sur deux. C’est ce que produit souvent un test écrit par l’IA qui passe par l’API HTTP. Revenez au squelette, qui appelle directement le service.</p>
-<p>Quand il est rouge, committez-le : <code>git add tests/</code> puis <code>git commit -m "Test rouge : double vente"</code>. Sans le <code>git add</code>, un nouveau fichier n’entre pas dans le commit, et la vérification de l’étape 3 ne prouverait rien. Ce commit est votre spécification.</p>
+<p>Votre test doit <strong>échouer</strong>, et échouer à chaque exécution : lancez-le trois fois. Plus de détails dans la <a href="lab-1.html">page du lab 1</a>.</p>
+<p><strong>Échoue-t-il pour la bonne raison ?</strong> Regardez combien de cas échouent, et lesquels. Si un seul échoue, toujours le premier, votre test ne voit la double vente que pendant le démarrage de l’API : il passera une fois sur deux. C’est ce que produit souvent un test écrit par l’IA qui passe par l’API HTTP. Revenez au squelette, qui appelle directement le service.</p>
+<p>Quand il échoue à chaque fois, committez-le : <code>git add tests/</code> puis <code>git commit -m "Test rouge : double vente"</code>. Sans le <code>git add</code>, un nouveau fichier n’entre pas dans le commit, et la vérification de l’étape 3 ne prouverait rien. Ce commit est votre spécification.</p>
 
 <h2>3. Vert : l’IA écrit le code (25 min)</h2>
 <p>Demandez à l’IA de faire passer le test, sans y toucher. Lisez sa proposition avant de l’accepter : comprenez-vous pourquoi elle marche ? Quand tout est vert, vérifiez qu’elle a respecté la règle :</p>
@@ -106,7 +106,7 @@ dotnet test tests/TicketRush.IntegrationTests</code></pre>
 <div class="palier expert">
 <h3>Palier expert · Les règles qui se cachent</h3>
 <p>Relisez la partie « Le métier » de la <a href="contexte.html">page TicketRush</a>. Deux de ces règles sont respectées tant que tout se passe normalement, et ne le sont plus dès que la situation sort de l’ordinaire. Aucun test existant ne le voit.</p>
-<p>Pour chacune : trouvez-la, écrivez le test d’intégration qui la met en défaut (rouge à chaque exécution), committez-le, puis faites corriger le code par l’IA, toujours sans qu’elle touche au test.</p>
+<p>Pour chacune : trouvez-la, écrivez le test d’intégration qui la met en défaut (il doit échouer à chaque exécution), committez-le, puis faites corriger le code par l’IA, toujours sans qu’elle touche au test.</p>
 <details><summary>Un indice, après 10 minutes de recherche</summary><p>Les deux concernent le quota de 6 billets. Pensez à ce qui arrive quand un revendeur envoie ses demandes toutes en même temps, et à ce que devient une place bloquée depuis plus de 10 minutes.</p></details>
 </div>
 <div class="palier expert">
