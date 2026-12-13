@@ -16,15 +16,24 @@ services:
   payment:
     build: { context: ., target: payment }
 
+  # Toxiproxy se place entre l'API et le prestataire de paiement : il peut ralentir ou couper la connexion.
+  #   ./scripts/panne-paiement.sh lent | coupe | muet | normal
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    command: ["-host", "0.0.0.0", "-config", "/config/toxiproxy.json"]
+    volumes: ["./toxiproxy:/config:ro"]
+    ports: ["8474:8474"]
+    depends_on: [payment]
+
   api:
     build: { context: ., target: api }
     environment:
       ConnectionStrings__TicketRush: Host=db;Username=ticketrush;Password=ticketrush;Database=ticketrush;Maximum Pool Size=100
-      Payment__BaseUrl: http://payment:8080
+      Payment__BaseUrl: http://toxiproxy:8666
     ports: ["8080:8080"]
     depends_on:
       db: { condition: service_healthy }
-      payment: { condition: service_started }
+      toxiproxy: { condition: service_started }
 
   # Test de charge : simule l'ouverture des ventes.
   #   docker compose run --rm k6
