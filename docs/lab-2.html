@@ -20,7 +20,7 @@
 </nav></header>
 <main>
 
-<p class="kicker">Après-midi · 14h10-15h00 · en binôme</p>
+<p class="kicker">TP 2 · 50 min · en binôme</p>
 <h1>Lab 2 : le tournoi des mutants</h1>
 <p class="lead">Un collègue a fait écrire les tests du calcul de prix par un assistant. Vingt tests, tous verts, toutes les branches couvertes. Ces tests repèrent-ils vraiment une erreur ? Le mutation testing répond : il introduit des bugs dans le code et regarde si les tests les voient.</p>
 
@@ -37,7 +37,7 @@
 <pre><code>cd tests/TicketRush.UnitTests
 dotnet tool restore
 dotnet stryker</code></pre>
-<p>Notez le score affiché pour <code>Pricing.cs</code> et annoncez-le au formateur : il est reporté au tableau.</p>
+<p>Notez le score affiché (Stryker ne mute ici que <code>Pricing.cs</code>) et annoncez-le au formateur : il est reporté au tableau.</p>
 
 <h2>2. Lire le rapport (10 min)</h2>
 <p>Ouvrez le rapport HTML (<code>StrykerOutput/…/reports/mutation-report.html</code>). Chaque mutant survivant y est montré dans le code. Choisissez-en trois et, pour chacun, répondez en une phrase : quel bug réel ce mutant représente-t-il, et quel test existant aurait dû le voir ?</p>
@@ -50,7 +50,7 @@ dotnet stryker</code></pre>
 <li>la règle métier ou la frontière que votre test vérifie désormais.</li>
 </ul>
 <div class="callout"><p><strong>La règle métier du prix</strong> (elle fait foi, pas le code) : prix de base Fosse 65 €, catégorie 1 89 €, catégorie 2 49 € ; tarif réduit -20 %, enfant -50 % (interdit en fosse) ; frais de service 1,50 € par billet, plafonnés à 6 € par commande ; early bird : -10 % sur le sous-total si l'achat a lieu <strong>au moins</strong> 30 jours avant le concert ; les frais ne sont <strong>jamais</strong> remisés. Voir aussi le <a href="contexte.html#metier">contexte TicketRush</a>.</p></div>
-<p>Un mutant survivant vous dit : « aucun test ne remarquerait si cette ligne changeait ». Demandez-vous alors : laquelle des deux versions respecte la règle ?</p>
+<p>Un mutant survivant vous dit : « aucun test ne remarquerait si cette ligne changeait ». Demandez-vous alors : laquelle des deux versions respecte la règle ? Ignorez les mutants qui ne changent que le texte d’un message d’erreur : un test qui les tuerait ne protège aucune règle. Si la règle ne tranche pas un cas limite (par exemple un achat à l’heure exacte du concert), choisissez une interprétation et écrivez-la en commentaire de votre test.</p>
 
 <div class="palier avance">
 <h3>Palier avancé · Au-delà du prix</h3>
@@ -67,7 +67,7 @@ dotnet stryker</code></pre>
 <h3>Palier bonus · Une nouvelle règle en TDD, avec ou sans IA</h3>
 <p>Le métier demande une <strong>remise de groupe</strong> : à partir de 5 billets dans la commande, -5 % sur le sous-total. Elle ne se cumule pas avec l'early bird : on applique la plus avantageuse des deux. Les frais ne sont jamais remisés.</p>
 <ol>
-<li><strong>Rouge.</strong> Écrivez d'abord les tests de cette règle, vous-mêmes ou avec l'IA. Pensez aux frontières : 4 et 5 billets, early bird seul, groupe seul, les deux à la fois. Lancez-les : ils doivent échouer. Committez-les.</li>
+<li><strong>Rouge.</strong> Écrivez d'abord les tests de cette règle, vous-mêmes ou avec l'IA. Pensez aux frontières : 4 et 5 billets, early bird seul, groupe seul, les deux à la fois. Lancez-les : au moins l’un d’eux doit échouer (les cas où la remise de groupe ne change rien passent déjà). Committez-les.</li>
 <li><strong>Vert.</strong> Implémentez la règle dans <code>Pricing.cs</code>, vous-mêmes ou avec l'IA, <strong>sans toucher aux tests</strong>. Vérifiez avec <code>git diff HEAD -- tests/</code> : rien ne doit avoir bougé.</li>
 <li><strong>Contrôle.</strong> Relancez <code>dotnet stryker</code>. Le score a-t-il baissé ? Si un mutant survit dans votre nouveau code, vos tests ne décrivaient pas toute la règle.</li>
 </ol>

@@ -10,6 +10,7 @@ using PactNet.Output.Xunit;
 using PactNet.Verifier;
 using Testcontainers.PostgreSql;
 using TicketRush.Api.Infrastructure;
+using TicketRush.Domain;
 using Xunit.Abstractions;
 
 namespace TicketRush.ContractTests;
@@ -32,7 +33,13 @@ public class ApiProviderTests(ITestOutputHelper output) : IAsyncLifetime
         {
             b.UseSetting("ConnectionStrings:TicketRush", _db.GetConnectionString());
             // Un point d'entrée réservé aux tests : Pact l'appelle pour préparer chaque situation (« la place 121 est déjà réservée »).
-            b.ConfigureServices(s => s.AddSingleton<IStartupFilter>(new ProviderStatesFilter()));
+            b.ConfigureServices(s =>
+            {
+                s.AddSingleton<IStartupFilter>(new ProviderStatesFilter());
+                // Le vrai prestataire de paiement n'est pas joignable pendant les tests : un faux accepte tout paiement.
+                // Pour tester un refus (402), faites-lui lever PaymentRefusedException selon le montant.
+                s.AddSingleton<IPaymentGateway, FakePaymentGateway>();
+            });
         });
         _api.UseKestrel(FreePort()); // Pact a besoin d'un vrai port réseau
         _api.StartServer();
@@ -57,6 +64,11 @@ public class ApiProviderTests(ITestOutputHelper output) : IAsyncLifetime
             .WithFileSource(pactFile)
             .WithProviderStateUrl(new Uri(_apiUri, "/provider-states"))
             .Verify();
+    }
+
+    private sealed class FakePaymentGateway : IPaymentGateway
+    {
+        public Task ChargeAsync(Guid reservationId, int amountCents, string customerId) => Task.CompletedTask;
     }
 
     private static int FreePort()
