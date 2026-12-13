@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP 5 : les tests de bout en bout · Stratégie de tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">Stratégie de tests <span>· TicketRush</span></a>
+<a href="index.html">Accueil</a>
+<a href="contexte.html">TicketRush</a>
+<a href="tp-tdd-ia.html">TDD avec l’IA</a>
+<a href="lab-2.html">Mutation</a>
+<a href="tp-proprietes.html">Propriétés</a>
+<a href="tp-contrat.html">Contrat</a>
+<a href="tp-playwright.html" aria-current="page">Playwright</a>
+<a href="tp-charge.html">Charge</a>
+<a href="tp-resilience.html">Résilience</a>
+<a href="jeu-budget-ci.html">Jeu du budget CI</a>
+<a href="trame.html">Trame</a>
+</nav></header>
+<main>
+<p class="kicker">Jour 2 · 8h50-9h45 · en binôme</p>
+<h1>TP 5 : les tests de bout en bout avec Playwright</h1>
+<p class="lead">TicketRush a désormais une page de réservation. Une IA a écrit trois tests Playwright en quelques secondes. Ils passent… parfois. Votre travail : comprendre pourquoi, et écrire des tests sur lesquels la CI peut compter.</p>
+
+<h2>Installer (5 min)</h2>
+<pre><code>docker compose up -d --build --wait
+cd e2e
+npm install
+npx playwright install chromium</code></pre>
+<p>Ouvrez <a href="http://localhost:8080">http://localhost:8080</a> et réservez une place à la main.</p>
+
+<h2>1. Mesurer l’instabilité (10 min)</h2>
+<pre><code>npm run stabilite      # lance chaque test 10 fois</code></pre>
+<p>Combien d’échecs sur 30 exécutions ? Pour chacun des trois tests de <code>tests/genere-par-ia.spec.ts</code>, trouvez la cause. Le rapport (<code>npx playwright show-report</code>) contient une capture d’écran et une trace de chaque échec.</p>
+
+<h2>2. Comparer avec un test stable (5 min)</h2>
+<p>Lisez <code>tests/reservation.spec.ts</code>. Il passe 10 fois sur 10. Listez ce qu’il fait différemment.</p>
+
+<h2>3. Réparer et écrire (30 min)</h2>
+<p>Réparez les trois tests générés. Puis écrivez le parcours complet : réserver, payer, voir « Paiement accepté ». Vous pouvez enregistrer vos clics pour démarrer :</p>
+<pre><code>npm run enregistrer</code></pre>
+<p>Votre test n’est terminé que lorsque <code>npm run stabilite</code> le passe 10 fois sur 10.</p>
+
+<div class="palier avance">
+<h3>Palier avancé · La place prise</h3>
+<p>Écrivez le test : « deux fans cliquent sur la même place ; le second voit le message “vient d’être prise” ». Indice : deux pages, dans deux contextes de navigateur.</p>
+</div>
+</main>
+</body>
+</html>
