@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP 3 : les tests de propriétés · Stratégie de tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">Stratégie de tests <span>· TicketRush</span></a>
+<a href="index.html">Accueil</a>
+<a href="contexte.html">TicketRush</a>
+<a href="tp-tdd-ia.html">TDD avec l’IA</a>
+<a href="lab-2.html">Mutation</a>
+<a href="tp-proprietes.html" aria-current="page">Propriétés</a>
+<a href="tp-contrat.html">Contrat</a>
+<a href="tp-playwright.html">Playwright</a>
+<a href="tp-charge.html">Charge</a>
+<a href="tp-resilience.html">Résilience</a>
+<a href="jeu-budget-ci.html">Jeu du budget CI</a>
+<a href="trame.html">Trame</a>
+</nav></header>
+<main>
+<p class="kicker">Jour 1 · 13h00-13h50 · en binôme</p>
+<h1>TP 3 : les tests de propriétés</h1>
+<p class="lead">Nouvelle fonctionnalité : « Payer entre amis ». Un client partage le montant de sa commande entre ses amis, et chacun paie sa part. Six tests, tous verts, l’accompagnent. Pourtant, il manque de l’argent dans certaines commandes.</p>
+
+<h2>Le principe</h2>
+<p>Un test d’exemple vérifie un cas choisi par quelqu’un : « 60 € entre 3 personnes, c’est 20 € chacun ». Un <strong>test de propriété</strong> décrit ce qui doit être vrai pour <strong>tous</strong> les cas : « la somme des parts est égale au total ». L’outil génère alors des centaines de cas au hasard. S’il en trouve un qui échoue, il le <strong>réduit</strong> au plus petit cas possible, pour que vous compreniez tout de suite le problème.</p>
+<p>En .NET, on utilise CsCheck. En JavaScript, fast-check ; en Python, Hypothesis ; en Java, jqwik.</p>
+
+<h2>1. Lire (5 min)</h2>
+<p>Ouvrez <code>src/TicketRush.Domain/Split.cs</code> : les règles métier sont écrites en haut du fichier. Puis <code>tests/TicketRush.UnitTests/SplitTests.cs</code> : six tests d’exemple. Auriez-vous accepté cette suite en revue de code ?</p>
+
+<h2>2. Une propriété par règle (25 min)</h2>
+<p>Le fichier <code>SplitProperties.cs</code> contient une première propriété, qui passe. Écrivez-en une pour <strong>chaque</strong> règle métier, à la main ou avec l’IA. Si vous utilisez l’IA, donnez-lui les règles, pas le code.</p>
+<pre><code>dotnet test tests/TicketRush.UnitTests --filter "FullyQualifiedName~Properties"</code></pre>
+<p>Quand une propriété échoue, CsCheck affiche le contre-exemple, par exemple <code>(3790, 3)</code>. Calculez à la main ce qui se passe pour ce cas.</p>
+
+<h2>3. Corriger (15 min)</h2>
+<p>Corrigez <code>Split.cs</code>, ou faites-le corriger par l’IA, <strong>sans toucher aux propriétés</strong>. Relancez : toutes les propriétés et tous les exemples doivent passer.</p>
+
+<div class="palier avance">
+<h3>Palier avancé · Le prix</h3>
+<p>Écrivez des propriétés pour <code>Pricing.ComputeOrder</code> : « ajouter un billet n’a jamais fait baisser le total », « la remise ne dépasse jamais 10 % du sous-total », « les frais ne sont jamais remisés ». Combien trouvent un problème ?</p>
+</div>
+</main>
+</body>
+</html>
