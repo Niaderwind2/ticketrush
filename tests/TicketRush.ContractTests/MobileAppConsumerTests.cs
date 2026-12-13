@@ -26,11 +26,13 @@ public class MobileAppConsumerTests
         }).WithHttpInteractions();
     }
 
+    // Pas d'accents dans les textes de UponReceiving et Given : sous Windows, PactNet 5 les transmet
+    // mal à sa bibliothèque native, et le test échoue avec « The interop call indicated failure ».
     [Fact]
     public async Task Reserver_une_place_libre_renvoie_le_numero_le_prix_et_l_etat()
     {
         _pact
-            .UponReceiving("une demande de réservation sur une place libre")
+            .UponReceiving("une demande de reservation sur une place libre")
                 .Given("la place 120 du concert 1 est libre")
                 .WithRequest(HttpMethod.Post, "/events/1/reservations")
                 .WithJsonBody(new { seatId = 120, customerId = "alice", tariff = "Plein" })
@@ -59,8 +61,8 @@ public class MobileAppConsumerTests
     public async Task Reserver_une_place_deja_prise_ne_renvoie_rien()
     {
         _pact
-            .UponReceiving("une demande de réservation sur une place déjà prise")
-                .Given("la place 121 du concert 1 est déjà réservée")
+            .UponReceiving("une demande de reservation sur une place deja prise")
+                .Given("la place 121 du concert 1 est deja reservee")
                 .WithRequest(HttpMethod.Post, "/events/1/reservations")
                 .WithJsonBody(new { seatId = 121, customerId = "bob", tariff = "Plein" })
             .WillRespond()
