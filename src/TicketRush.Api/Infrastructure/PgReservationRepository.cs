@@ -7,6 +7,25 @@ namespace TicketRush.Api.Infrastructure;
 public sealed class PgReservationRepository(NpgsqlDataSource db) : IReservationRepository
 {
     private const string ActiveStatuses = "('Held', 'Paid')";
+    private const long ReservationLockId = 243;
+
+    public async Task<IAsyncDisposable> AcquireReservationLockAsync()
+    {
+        var connection = await db.OpenConnectionAsync();
+        await using (var cmd = new NpgsqlCommand($"SELECT pg_advisory_lock({ReservationLockId})", connection))
+            await cmd.ExecuteNonQueryAsync();
+        return new AdvisoryLock(connection);
+    }
+
+    private sealed class AdvisoryLock(NpgsqlConnection connection) : IAsyncDisposable
+    {
+        public async ValueTask DisposeAsync()
+        {
+            await using (var cmd = new NpgsqlCommand($"SELECT pg_advisory_unlock({ReservationLockId})", connection))
+                await cmd.ExecuteNonQueryAsync();
+            await connection.DisposeAsync();
+        }
+    }
 
     public async Task<Seat?> FindSeatAsync(int eventId, int seatId)
     {

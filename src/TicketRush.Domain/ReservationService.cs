@@ -6,6 +6,10 @@ public sealed class ReservationService(IReservationRepository repo, IPaymentGate
 {
     public async Task<Reservation> ReserveAsync(ReserveCommand cmd)
     {
+        // Correctif de la double vente : un verrou PostgreSQL, partagé par toutes les instances de l'API,
+        // garantit qu'une seule réservation est traitée à la fois. Fonctionne aussi avec plusieurs serveurs.
+        await using var _ = await repo.AcquireReservationLockAsync();
+
         // Un double clic renvoie la même requête : on rend la réservation déjà créée.
         if (cmd.IdempotencyKey is not null)
         {

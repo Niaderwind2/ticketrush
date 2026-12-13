@@ -36,6 +36,9 @@ public interface IReservationRepository
     Task<int> CountActiveForCustomerAsync(int eventId, string customerId);
     Task<Reservation> InsertAsync(NewReservation reservation);
     Task UpdateStatusAsync(Guid id, ReservationStatus status);
+
+    /// <summary>Verrou partagé par tous les serveurs : une seule réservation traitée à la fois.</summary>
+    Task<IAsyncDisposable> AcquireReservationLockAsync();
 }
 
 /// <summary>Port vers le prestataire de paiement externe.</summary>
