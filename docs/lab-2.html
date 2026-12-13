@@ -59,12 +59,18 @@ dotnet stryker</code></pre>
 <p>Un mutant survit encore. Quelle frontière n'a jamais été testée ? Écrivez le test qui le tue.</p>
 </div>
 <div class="palier expert">
-<h3>Palier expert · Le mutation testing dans la stratégie</h3>
-<p>Certains mutants ne valent pas un test : le texte d'un message d'erreur, par exemple. Excluez-les dans <code>stryker-config.json</code>. Fixez ensuite un seuil <code>break</code> qui ferait échouer le build, et décidez à quel étage de la CI lancer Stryker. Écrivez ces trois choix comme vous les justifieriez dans une stratégie de test.</p>
+<h3>Palier expert · Régler Stryker comme sur un vrai projet</h3>
+<p>Tout se passe dans <code>tests/TicketRush.UnitTests/stryker-config.json</code> et dans le fichier <code>.github/workflows/ci.yml</code>, qu’il suffit de lire : pas besoin d’accès à la CI.</p>
+<ol>
+<li><strong>Ignorer les mutants sans intérêt.</strong> Stryker vide aussi les textes des messages d’erreur ; écrire un test pour chacun n’apporte rien. Ajoutez <code>"ignore-mutations": ["string"]</code> dans la configuration, relancez : ces mutants passent en « Ignored » et le score change. Est-ce honnête ?</li>
+<li><strong>Faire échouer le build sous un seuil.</strong> Dans <code>"thresholds"</code>, mettez <code>"break"</code> à la valeur que votre équipe exigerait (par exemple 85). Stryker impose <code>break</code> ≤ <code>low</code> : montez aussi <code>low</code>. Relancez : sous le seuil, la commande se termine en erreur, et la CI passerait au rouge.</li>
+<li><strong>Choisir le moment.</strong> Dans <code>ci.yml</code>, Stryker ne tourne que la nuit (job <code>mutation</code>). Auriez-vous fait le même choix, ou le lanceriez-vous sur chaque PR ? Pensez à sa durée sur un vrai projet.</li>
+</ol>
+<p>Rendu : trois phrases, une par choix, comme vous les écririez dans une stratégie de test.</p>
 </div>
 
 <div class="palier expert">
-<h3>Palier bonus · Une nouvelle règle en TDD, avec ou sans IA</h3>
+<h3>Fini avant les autres ? · Une nouvelle règle en TDD, avec ou sans IA</h3>
 <p>Le métier demande une <strong>remise de groupe</strong> : à partir de 5 billets dans la commande, -5 % sur le sous-total. Elle ne se cumule pas avec l'early bird : on applique la plus avantageuse des deux. Les frais ne sont jamais remisés.</p>
 <ol>
 <li><strong>Rouge.</strong> Écrivez d'abord les tests de cette règle, vous-mêmes ou avec l'IA. Pensez aux frontières : 4 et 5 billets, early bird seul, groupe seul, les deux à la fois. Lancez-les : au moins l’un d’eux doit échouer (les cas où la remise de groupe ne change rien passent déjà). Committez-les.</li>
