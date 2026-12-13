@@ -36,7 +36,8 @@
 <h2>2. Une propriété par règle (25 min)</h2>
 <p>Le fichier <code>SplitProperties.cs</code> contient une première propriété, qui passe. Écrivez-en une pour <strong>chaque</strong> règle métier, à la main ou avec l’IA. Si vous utilisez l’IA, donnez-lui les règles, pas le code.</p>
 <pre><code>dotnet test tests/TicketRush.UnitTests --filter "FullyQualifiedName~Properties"</code></pre>
-<p>Quand une propriété échoue, CsCheck affiche le contre-exemple, par exemple <code>(3790, 3)</code>. Calculez à la main ce qui se passe pour ce cas.</p>
+<p>Quand une propriété échoue, CsCheck affiche le contre-exemple, par exemple <code>(3790, 3)</code> : un total de 3 790 centimes (37,90 €) partagé entre 3 personnes. Calculez à la main ce qui se passe pour ce cas.</p>
+<p>Pour écrire une propriété, partez de celle qui est fournie dans <code>SplitProperties.cs</code> : gardez le générateur, et changez seulement la règle vérifiée.</p>
 
 <h2>3. Corriger (15 min)</h2>
 <p>Corrigez <code>Split.cs</code>, ou faites-le corriger par l’IA, <strong>sans toucher aux propriétés</strong>. Relancez : toutes les propriétés et tous les exemples doivent passer.</p>
@@ -44,6 +45,11 @@
 <div class="palier avance">
 <h3>Palier avancé · Le prix</h3>
 <p>Écrivez des propriétés pour <code>Pricing.ComputeOrder</code> : « ajouter un billet n’a jamais fait baisser le total », « la remise ne dépasse jamais 10 % du sous-total », « les frais ne sont jamais remisés ». Combien trouvent un problème ?</p>
+</div>
+<div class="palier expert">
+<h3>Défi · Fini avant les autres ?</h3>
+<p>Quand une propriété échoue, CsCheck affiche une graine (<em>seed</em>). Trouvez comment rejouer exactement cet échec, puis gardez le contre-exemple comme test d’exemple, pour qu’il ne revienne jamais.</p>
+<p>Cet outil ou cette notion n’a pas été vu en cours, et c’est voulu : en entreprise, vous rencontrerez sans cesse des outils qu’aucun cours ne vous a montrés. Point de départ : <a href="https://github.com/AnthonyLloyd/CsCheck">le README de CsCheck</a>.</p>
 </div>
 </main>
 </body>

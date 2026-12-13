@@ -33,7 +33,8 @@
 <p>Lisez <code>k6/ouverture-ventes.js</code> : 300 fans pendant 30 secondes, un sur cinq double-clique. Lancez-le sur <code>main</code> :</p>
 <pre><code>docker compose up -d --build --wait
 docker compose --profile charge run --rm k6</code></pre>
-<p>Notez le p95 et le nombre de requêtes par seconde.</p>
+<p>Notez le p95 et le nombre de requêtes par seconde. Le p95 est la durée sous laquelle ont répondu 95 % des requêtes : dans le résumé de k6, ligne <code>http_req_duration</code>, colonne <code>p(95)</code>. Le débit est sur la ligne <code>http_reqs</code>.</p>
+<p>Avant de relancer le test, videz les réservations : <code>curl -X POST http://localhost:8080/admin/reset</code> (ou <code>Invoke-WebRequest -Method Post</code> sous PowerShell).</p>
 
 <h2>2. Le correctif de l’IA (15 min)</h2>
 <pre><code>git checkout correctif-verrou-global
@@ -50,6 +51,11 @@ docker compose --profile charge run --rm k6</code></pre>
 <div class="palier avance">
 <h3>Palier avancé · Le point de rupture</h3>
 <p>Remplacez les 300 fans par une montée progressive jusqu’à 2 000. À partir de combien l’API décroche-t-elle ? Quelle ressource sature en premier ? Indice : regardez <code>Maximum Pool Size</code> dans <code>compose.yaml</code>.</p>
+</div>
+<div class="palier expert">
+<h3>Défi · Fini avant les autres ?</h3>
+<p>Votre scénario doit protéger TicketRush toutes les nuits. Branchez-le sur le job <code>charge</code> de <code>.github/workflows/ci.yml</code>, qui ne tourne que la nuit (<code>schedule</code>), et faites-le échouer volontairement une fois en baissant un seuil, pour voir la CI passer au rouge.</p>
+<p>Cet outil ou cette notion n’a pas été vu en cours, et c’est voulu : en entreprise, vous rencontrerez sans cesse des outils qu’aucun cours ne vous a montrés. Point de départ : <a href="https://docs.github.com/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule">la documentation de GitHub Actions</a>.</p>
 </div>
 </main>
 </body>

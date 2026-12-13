@@ -35,7 +35,7 @@ npx playwright install chromium</code></pre>
 
 <h2>1. Mesurer l’instabilité (10 min)</h2>
 <pre><code>npm run stabilite      # lance chaque test 10 fois</code></pre>
-<p>Combien d’échecs sur 30 exécutions ? Pour chacun des trois tests de <code>tests/genere-par-ia.spec.ts</code>, trouvez la cause. Le rapport (<code>npx playwright show-report</code>) contient une capture d’écran et une trace de chaque échec.</p>
+<p>Combien d’échecs parmi les 30 exécutions des trois tests générés (le quatrième test, <code>reservation.spec.ts</code>, sert de référence) ? Pour chacun des trois tests de <code>tests/genere-par-ia.spec.ts</code>, trouvez la cause. Le rapport (<code>npx playwright show-report</code>) contient une capture d’écran et une trace de chaque échec.</p>
 
 <h2>2. Comparer avec un test stable (5 min)</h2>
 <p>Lisez <code>tests/reservation.spec.ts</code>. Il passe 10 fois sur 10. Listez ce qu’il fait différemment.</p>
@@ -48,6 +48,11 @@ npx playwright install chromium</code></pre>
 <div class="palier avance">
 <h3>Palier avancé · La place prise</h3>
 <p>Écrivez le test : « deux fans cliquent sur la même place ; le second voit le message “vient d’être prise” ». Indice : deux pages, dans deux contextes de navigateur.</p>
+</div>
+<div class="palier expert">
+<h3>Défi · Fini avant les autres ?</h3>
+<p>Lancez un test instable avec <code>--trace on</code>, ouvrez la trace avec <code>npx playwright show-trace</code>, et retrouvez l’instant exact où il échoue. Expliquez l’échec à vos voisins, trace à l’écran.</p>
+<p>Cet outil ou cette notion n’a pas été vu en cours, et c’est voulu : en entreprise, vous rencontrerez sans cesse des outils qu’aucun cours ne vous a montrés. Point de départ : <a href="https://playwright.dev/docs/trace-viewer">la documentation de Playwright</a>.</p>
 </div>
 </main>
 </body>

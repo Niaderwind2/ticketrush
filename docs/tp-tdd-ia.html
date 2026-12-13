@@ -38,7 +38,7 @@
 <p>Sans l’IA. Écrivez dans <code>tests/TicketRush.IntegrationTests</code> un test qui lance 20 réservations <strong>simultanées</strong> sur la même place, contre un vrai PostgreSQL (la classe <code>PostgresFixture</code> le démarre pour vous). Attendu : une seule réussit, les 19 autres sont refusées.</p>
 <pre><code>dotnet test tests/TicketRush.IntegrationTests</code></pre>
 <p>Votre test doit être <strong>rouge</strong>, et rouge à chaque exécution. S’il passe une fois sur deux, rendez-le fiable avant d’aller plus loin : les indices sont dans la <a href="lab-1.html">page du lab 1</a>.</p>
-<p>Quand il est rouge, committez-le : <code>git commit -am "Test rouge : double vente"</code>. Ce commit est votre spécification.</p>
+<p>Quand il est rouge, committez-le : <code>git add tests/</code> puis <code>git commit -m "Test rouge : double vente"</code>. Sans le <code>git add</code>, un nouveau fichier n’entre pas dans le commit, et la vérification de l’étape 3 ne prouverait rien. Ce commit est votre spécification.</p>
 
 <h2>3. Vert : l’IA écrit le code (25 min)</h2>
 <p>Demandez à l’IA de faire passer le test, sans y toucher. Lisez sa proposition avant de l’accepter : comprenez-vous pourquoi elle marche ? Quand tout est vert, vérifiez qu’elle a respecté la règle :</p>
@@ -54,6 +54,11 @@ dotnet test tests/TicketRush.IntegrationTests</code></pre>
 <div class="palier avance">
 <h3>Palier avancé · Le double-clic</h3>
 <p>Un fan impatient clique cinq fois sur « Réserver ». Les cinq requêtes portent la même clé d’idempotence (en-tête <code>Idempotency-Key</code>). Écrivez le test rouge, puis faites-le passer par l’IA.</p>
+</div>
+<div class="palier expert">
+<h3>Défi · Fini avant les autres ?</h3>
+<p>La règle <code>deny</code> protège <code>tests/</code> contre les outils d’édition de Claude Code, mais pas contre une commande shell (<code>sed -i</code>, <code>echo ></code>). Écrivez un <em>hook</em> <code>PreToolUse</code> qui refuse toute commande Bash qui écrit dans <code>tests/</code>, et montrez qu’il bloque l’IA.</p>
+<p>Cet outil ou cette notion n’a pas été vu en cours, et c’est voulu : en entreprise, vous rencontrerez sans cesse des outils qu’aucun cours ne vous a montrés. Point de départ : <a href="https://code.claude.com/docs/en/hooks">la documentation des hooks de Claude Code</a>.</p>
 </div>
 </main>
 </body>

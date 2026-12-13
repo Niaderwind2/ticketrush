@@ -28,6 +28,12 @@
 
 <h2>Le principe</h2>
 <p>Toxiproxy se place entre l’API et le prestataire de paiement (voir <code>compose.yaml</code>). Par défaut, il laisse tout passer. On peut lui demander d’ajouter de la latence, de couper la connexion ou de ne plus rien transmettre. On observe alors le comportement de l’application, comme le ferait une équipe SRE avant une mise en production.</p>
+<table><thead><tr><th>Commande</th><th>Ce que fait Toxiproxy</th></tr></thead><tbody>
+<tr><td><code>lent</code></td><td>Chaque réponse du paiement arrive 8 secondes en retard.</td></tr>
+<tr><td><code>coupe</code></td><td>La connexion est coupée net : l’API reçoit une erreur tout de suite.</td></tr>
+<tr><td><code>muet</code></td><td>La connexion s’ouvre, mais aucune réponse ne revient jamais.</td></tr>
+<tr><td><code>normal</code></td><td>Plus aucune panne.</td></tr></tbody></table>
+<p>Avant de commencer, l’application doit tourner : <code>docker compose up -d --build --wait</code>. Sous Windows, les scripts <code>.sh</code> se lancent dans Git Bash, installé avec Git ; <code>panne-paiement</code> existe aussi en <code>.ps1</code>.</p>
 
 <h2>1. Observer (15 min)</h2>
 <p>Réservez une place sur <a href="http://localhost:8080">http://localhost:8080</a>, puis déclenchez une panne avant de cliquer sur « Payer ». Testez les trois pannes :</p>
@@ -48,6 +54,11 @@
 <div class="palier avance">
 <h3>Palier avancé · Un test automatique</h3>
 <p>Transformez le script en test xUnit avec <code>Testcontainers.Toxiproxy</code> : un conteneur PostgreSQL, un conteneur Toxiproxy, et la panne déclenchée depuis le test.</p>
+</div>
+<div class="palier expert">
+<h3>Défi · Fini avant les autres ?</h3>
+<p>Un disjoncteur (<em>circuit breaker</em>) cesse d’appeler un service qui échoue, pendant quelques secondes. Lisez comment Polly le met en œuvre. En voudriez-vous un devant le paiement ? Écrivez votre réponse en trois phrases, avec ce qu’il faudrait tester.</p>
+<p>Cet outil ou cette notion n’a pas été vu en cours, et c’est voulu : en entreprise, vous rencontrerez sans cesse des outils qu’aucun cours ne vous a montrés. Point de départ : <a href="https://www.pollydocs.org/strategies/circuit-breaker">la documentation de Polly</a>.</p>
 </div>
 </main>
 </body>
