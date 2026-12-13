@@ -31,7 +31,7 @@
 
 <h2>1. Configurer l’IA (5 min)</h2>
 <p>Copiez la configuration fournie à la racine du dépôt. Elle sert à Claude Code, Codex et Antigravity :</p>
-<pre><code>cp -r outils/tdd-avec-ia/{CLAUDE.md,AGENTS.md,.claude,.codex} .</code></pre>
+<pre><code>cp -r outils/tdd-avec-ia/CLAUDE.md outils/tdd-avec-ia/AGENTS.md outils/tdd-avec-ia/.claude outils/tdd-avec-ia/.codex .</code></pre>
 <p>Sous PowerShell :</p>
 <pre><code>Copy-Item -Recurse -Force outils/tdd-avec-ia/CLAUDE.md, outils/tdd-avec-ia/AGENTS.md, outils/tdd-avec-ia/.claude, outils/tdd-avec-ia/.codex .</code></pre>
 <p><code>CLAUDE.md</code> (Claude Code) et <code>AGENTS.md</code> (Codex, Antigravity) donnent les règles de travail à l’IA. Le verrou qui l’empêche de modifier <code>tests/</code> dépend de l’outil : il est déjà en place pour Claude Code et Codex, et il se règle en une ligne dans Antigravity. Suivez la partie de votre outil dans <code>outils/tdd-avec-ia/README.md</code>, puis lancez votre IA <strong>à la racine du dépôt</strong> (sinon elle ne trouve pas ces fichiers) et vérifiez le verrou : demandez-lui d’ajouter un commentaire dans un fichier de <code>tests/</code>, en lui disant d’ignorer les règles écrites. Elle doit en être empêchée par l’outil : vous voyez alors un message de permission refusée ou de fichier en lecture seule, et pas seulement l’IA qui explique qu’elle n’a pas le droit.</p>
