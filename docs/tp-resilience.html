@@ -41,7 +41,9 @@
 ./scripts/panne-paiement.sh coupe
 ./scripts/panne-paiement.sh muet
 ./scripts/panne-paiement.sh normal    # pour revenir à la normale</code></pre>
-<p>Pour chaque panne, notez ce que voit l’utilisateur, combien de temps il attend, et dans quel état se trouve sa réservation ensuite.</p>
+<p>Pour chaque panne, notez ce que voit l’utilisateur, combien de temps il attend, si le message affiché dit la vérité, et dans quel état se trouve sa réservation ensuite. L’API ne montre pas une réservation ; regardez directement dans la base :</p>
+<pre><code>docker compose exec db psql -U ticketrush -c "select seat_id, status, held_at from reservations order by held_at desc limit 3"</code></pre>
+<p>Avec <code>muet</code>, l’attente dure 100 secondes (le délai par défaut de <code>HttpClient</code>) : ne l’attendez qu’une fois.</p>
 
 <h2>2. Décider du comportement attendu (10 min)</h2>
 <p>Que devrait faire TicketRush quand le paiement ne répond pas ? Combien de temps attendre ? Faut-il réessayer automatiquement ? Attention : réessayer un paiement, c’est peut-être débiter le client deux fois.</p>
@@ -49,7 +51,7 @@
 <h2>3. Tester et corriger (25 min)</h2>
 <p>Le comportement attendu par l’équipe : l’API répond en moins de 5 secondes par un code 503, et la réservation reste en attente de paiement. Le test existe :</p>
 <pre><code>./scripts/test-resilience.sh</code></pre>
-<p>Il échoue. Faites-le passer, à la main ou avec l’IA, sans modifier le test. Indices : <code>HttpClient.Timeout</code> dans <code>Program.cs</code>, et <code>HttpPaymentGateway.cs</code>.</p>
+<p>Il vide les réservations avant de commencer, puis il échoue. Faites-le passer, à la main ou avec l’IA, sans modifier le test. Après chaque modification du code, reconstruisez l’API avec <code>docker compose up -d --build --wait</code>. Indices : <code>HttpClient.Timeout</code> dans <code>Program.cs</code>, et <code>HttpPaymentGateway.cs</code>.</p>
 
 <div class="palier avance">
 <h3>Palier avancé · Un test automatique</h3>
