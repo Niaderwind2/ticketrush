@@ -5,19 +5,18 @@
 # Prérequis : docker compose up -d --build --wait
 API=${BASE_URL:-http://localhost:8080}
 cd "$(dirname "$0")"
+# Le test part d'une base vide : il ne dépend ni de vos essais précédents, ni du TP 6.
+curl -s -X POST "$API/admin/reset" >/dev/null || { echo "  L'API ne répond pas sur $API : lancez d'abord docker compose up -d --build --wait"; exit 1; }
 ok=1
-# Réserve la première place libre de catégorie 2 et affiche l'identifiant de la réservation.
-reserve() {
-  for seat in $(seq 151 200); do
-    body=$(curl -s -X POST "$API/events/1/reservations" -H 'Content-Type: application/json' \
-           -d "{\"seatId\":$seat,\"customerId\":\"resilience-$RANDOM\",\"tariff\":\"Plein\"}")
-    case "$body" in *'"status":"Held"'*) echo "$body" | sed -E 's/^\{"id":"([^"]+)".*/\1/'; return ;; esac
-  done
-  echo "Plus de place libre en catégorie 2 : remettez la salle à zéro (POST /admin/reset)" >&2; exit 1
-}
+seat=190
 for panne in coupe muet; do
   ./panne-paiement.sh "$panne" >/dev/null
-  id=$(reserve)
+  seat=$((seat + 1))
+  id=$(curl -s -X POST "$API/events/1/reservations" -H 'Content-Type: application/json' \
+       -d "{\"seatId\":$seat,\"customerId\":\"resilience-$seat-$RANDOM\",\"tariff\":\"Plein\"}" | sed -E 's/.*"id":"([^"]+)".*/\1/')
+  if [ -z "$id" ] || [ "${#id}" -ne 36 ]; then
+    echo "  paiement $panne : la réservation de la place $seat a échoué, le test n'a pas pu payer"; ok=0; continue
+  fi
   result=$(curl -s -o /dev/null -m 10 -w "%{http_code} %{time_total}" -X POST "$API/reservations/$id/pay")
   code=${result% *}; time=${result#* }
   if [ "$code" = "503" ] && awk "BEGIN{exit !($time < 5)}"; then
