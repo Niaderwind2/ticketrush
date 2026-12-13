@@ -3,7 +3,7 @@ using TicketRush.Domain;
 namespace TicketRush.UnitTests;
 
 // Lab 2 : cette suite a été écrite par un collègue pressé (avec l'aide d'un assistant).
-// Elle passe au vert et couvre 100 % des lignes de Pricing.cs.
+// Elle passe et couvre 100 % des lignes de Pricing.cs.
 // Question : si quelqu'un casse une règle de prix, est-ce qu'un de ces tests échoue ?
 // Lancez Stryker pour le savoir (voir docs/lab-2.html).
 public class PricingTests
