@@ -91,7 +91,7 @@ public class ApiProviderTests(ITestOutputHelper output) : IAsyncLifetime
                 var db = ctx.RequestServices.GetRequiredService<NpgsqlDataSource>();
 
                 await Database.ResetReservationsAsync(db);
-                if (state == "la place 121 du concert 1 est déjà réservée")
+                if (state == "la place 121 du concert 1 est deja reservee")
                 {
                     await using var cmd = db.CreateCommand("""
                         INSERT INTO reservations (id, event_id, seat_id, customer_id, tariff, status, price_cents)
