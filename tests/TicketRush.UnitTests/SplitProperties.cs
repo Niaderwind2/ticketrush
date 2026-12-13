@@ -20,5 +20,25 @@ public class SplitProperties
         Commandes.Sample((total, people) => Split.Among(total, people).Count == people);
     }
 
-    // À vous : écrivez une propriété pour chaque règle métier écrite en haut de Split.cs.
+    [Fact]
+    public void La_somme_des_parts_est_egale_au_total()
+    {
+        Commandes.Sample((total, people) => Split.Among(total, people).Sum() == total);
+    }
+
+    [Fact]
+    public void Deux_parts_ne_different_jamais_de_plus_d_un_centime()
+    {
+        Commandes.Sample((total, people) =>
+        {
+            var parts = Split.Among(total, people);
+            return parts.Max() - parts.Min() <= 1;
+        });
+    }
+
+    [Fact]
+    public void Aucune_part_n_est_negative()
+    {
+        Commandes.Sample((total, people) => Split.Among(total, people).All(p => p >= 0));
+    }
 }

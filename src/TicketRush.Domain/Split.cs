@@ -21,7 +21,9 @@ public static class Split
         if (people is < 1 or > MaxPeople)
             throw new ArgumentOutOfRangeException(nameof(people), $"On partage entre 1 et {MaxPeople} personnes");
 
-        var share = (int)Math.Round((decimal)totalCents / people, MidpointRounding.AwayFromZero);
-        return Enumerable.Repeat(share, people).ToList();
+        // Chacun paie la part entière ; les centimes qui restent vont, un par un, aux premières personnes.
+        var share = totalCents / people;
+        var remainder = totalCents % people;
+        return Enumerable.Range(0, people).Select(i => i < remainder ? share + 1 : share).ToList();
     }
 }
