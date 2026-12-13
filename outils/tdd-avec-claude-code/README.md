@@ -1,5 +1,7 @@
 # TDD avec Claude Code : l'humain écrit les tests, l'IA écrit le code
 
+> Remplacé par [`outils/tdd-avec-ia`](../tdd-avec-ia/README.md), qui couvre aussi Codex et Antigravity.
+
 Copiez le contenu de ce dossier à la racine du dépôt :
 
 ```bash
