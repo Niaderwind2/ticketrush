@@ -37,14 +37,14 @@
 <p>Le fichier <code>SplitProperties.cs</code> contient une première propriété, qui passe. Écrivez-en une pour <strong>chaque</strong> règle métier, à la main ou avec l’IA. Si vous utilisez l’IA, donnez-lui les règles, pas le code.</p>
 <pre><code>dotnet test tests/TicketRush.UnitTests --filter "FullyQualifiedName~Properties"</code></pre>
 <p>Quand une propriété échoue, CsCheck affiche le contre-exemple, par exemple <code>(3790, 3)</code> : un total de 3 790 centimes (37,90 €) partagé entre 3 personnes. Calculez à la main ce qui se passe pour ce cas.</p>
-<p>Pour écrire une propriété, partez de celle qui est fournie dans <code>SplitProperties.cs</code> : gardez le générateur, et changez seulement la règle vérifiée.</p>
+<p>Pour écrire une propriété, partez de celle qui est fournie dans <code>SplitProperties.cs</code> : pour la plupart des règles, gardez le générateur et changez seulement la règle vérifiée. Exception : la règle sur le nombre de personnes demande un autre générateur, qui produit aussi des nombres hors limites, et une vérification que l’exception est bien levée.</p>
 
 <h2>3. Corriger (15 min)</h2>
 <p>Corrigez <code>Split.cs</code>, ou faites-le corriger par l’IA, <strong>sans toucher aux propriétés</strong>. Relancez : toutes les propriétés et tous les exemples doivent passer.</p>
 
 <div class="palier avance">
 <h3>Palier avancé · Le prix</h3>
-<p>Écrivez des propriétés pour <code>Pricing.ComputeOrder</code> : « ajouter un billet n’a jamais fait baisser le total », « la remise ne dépasse jamais 10 % du sous-total », « les frais ne sont jamais remisés ». Combien trouvent un problème ?</p>
+<p>Écrivez des propriétés pour <code>Pricing.ComputeOrder</code> : « ajouter un billet n’a jamais fait baisser le total », « la remise ne dépasse jamais 10 % du sous-total », « les frais ne sont jamais remisés ». Combien trouvent un problème sur le code de départ (le <code>Pricing.cs</code> de <code>main</code>, avant les corrections du TP 2) ?</p>
 </div>
 <div class="palier expert">
 <h3>Défi · Fini avant les autres ?</h3>
