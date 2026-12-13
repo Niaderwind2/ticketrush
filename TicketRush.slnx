@@ -1,9 +1,13 @@
 <Solution>
+  <Folder Name="/clients/">
+    <Project Path="clients/TicketRush.Mobile/TicketRush.Mobile.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/TicketRush.Api/TicketRush.Api.csproj" />
     <Project Path="src/TicketRush.Domain/TicketRush.Domain.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/TicketRush.ContractTests/TicketRush.ContractTests.csproj" />
     <Project Path="tests/TicketRush.IntegrationTests/TicketRush.IntegrationTests.csproj" />
     <Project Path="tests/TicketRush.UnitTests/TicketRush.UnitTests.csproj" />
   </Folder>

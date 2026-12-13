@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP 6 : les tests de charge · Stratégie de tests</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav>
+<a class="brand" href="index.html">Stratégie de tests <span>· TicketRush</span></a>
+<a href="index.html">Accueil</a>
+<a href="contexte.html">TicketRush</a>
+<a href="tp-tdd-ia.html">TDD avec l’IA</a>
+<a href="lab-2.html">Mutation</a>
+<a href="tp-proprietes.html">Propriétés</a>
+<a href="tp-contrat.html">Contrat</a>
+<a href="tp-playwright.html">Playwright</a>
+<a href="tp-charge.html" aria-current="page">Charge</a>
+<a href="tp-resilience.html">Résilience</a>
+<a href="jeu-budget-ci.html">Jeu du budget CI</a>
+<a href="trame.html">Trame</a>
+</nav></header>
+<main>
+<p class="kicker">Jour 2 · 9h45-10h40 · en binôme</p>
+<h1>TP 6 : les tests de charge avec k6</h1>
+<p class="lead">Une IA a corrigé la double vente d’une autre façon : avec un verrou PostgreSQL partagé par tous les serveurs. Tous les tests passent, y compris le test sur deux serveurs. Faut-il livrer ?</p>
+
+<h2>Le principe</h2>
+<p>k6 simule des centaines d’utilisateurs à la fois. Un script décrit leur comportement ; des <strong>seuils</strong> disent ce qui est acceptable (« 95 % des réservations en moins de 500 ms »). Si un seuil n’est pas tenu, k6 échoue, et la CI aussi.</p>
+
+<h2>1. La référence (10 min)</h2>
+<p>Lisez <code>k6/ouverture-ventes.js</code> : 300 fans pendant 30 secondes, un sur cinq double-clique. Lancez-le sur <code>main</code> :</p>
+<pre><code>docker compose up -d --build --wait
+docker compose --profile charge run --rm k6</code></pre>
+<p>Notez le p95 et le nombre de requêtes par seconde.</p>
+
+<h2>2. Le correctif de l’IA (15 min)</h2>
+<pre><code>git checkout correctif-verrou-global
+dotnet test tests/TicketRush.IntegrationTests
+docker compose up -d --build --wait
+curl -X POST http://localhost:8080/admin/reset
+docker compose --profile charge run --rm k6</code></pre>
+<p>Comparez avec la référence. Lisez le correctif (<code>git diff main -- src</code>) et expliquez ce qui se passe quand 300 fans arrivent en même temps.</p>
+
+<h2>3. Votre propre scénario (25 min)</h2>
+<p>Revenez sur <code>main</code>. Écrivez <code>k6/parcours-complet.js</code> : chaque fan consulte le plan de salle (<code>GET /events/1/seats</code>), réserve une place libre, puis paie. Choisissez vos seuils et justifiez-les : qu’est-ce qu’un utilisateur trouve trop lent ?</p>
+<pre><code>docker compose --profile charge run --rm k6 run /scripts/parcours-complet.js</code></pre>
+
+<div class="palier avance">
+<h3>Palier avancé · Le point de rupture</h3>
+<p>Remplacez les 300 fans par une montée progressive jusqu’à 2 000. À partir de combien l’API décroche-t-elle ? Quelle ressource sature en premier ? Indice : regardez <code>Maximum Pool Size</code> dans <code>compose.yaml</code>.</p>
+</div>
+</main>
+</body>
+</html>
