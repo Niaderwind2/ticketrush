@@ -32,7 +32,7 @@
 <li><strong>Le contexte</strong> : le métier (une billetterie, des pics de vente), les incidents d’hier (double vente, quota, paiement), l’architecture (API sur plusieurs serveurs, base partagée, application mobile, prestataire de paiement), et le budget de CI ci-dessous.</li>
 <li><strong>Le rendu</strong> : la liste des risques classés, les suites retenues pour chaque pipeline avec leur justification, et ce que vous choisissez de ne pas tester.</li>
 </ul>
-<p>Rendu attendu : la stratégie (une page) et votre <strong>fiche de pipeline</strong>, à remettre au formateur à 13h40.</p>
+<p>Rendu attendu : la stratégie (une page) et votre <strong>fiche de pipeline</strong>, à remettre au formateur à 13h40. La fiche tient en deux lignes : « PR : unitaires, propriétés, … (total : 8 min) » et « Nuit : … (total : 17 min) ».</p>
 
 <h2>2. Le menu des suites</h2>
 <table>
@@ -51,14 +51,15 @@
 
 <h2>3. Les règles</h2>
 <ul>
-<li><strong>Pipeline de PR</strong> : 10 minutes au maximum. Il tourne sur chaque modification, avant la fusion.</li>
+<li><strong>Pipeline de PR</strong> : 10 minutes au maximum. Il tourne sur chaque modification, avant la fusion. Les suites tournent l’une après l’autre : leurs durées s’additionnent.</li>
 <li><strong>Pipeline de nuit</strong> : 20 minutes au maximum. Il tourne après la fusion, avant la mise en production du lendemain matin.</li>
 <li>Une suite peut figurer dans les deux pipelines, mais elle compte dans chaque budget.</li>
-<li>Un bug attrapé en PR rapporte <strong>3 points</strong>. Attrapé la nuit, <strong>1 point</strong> : il a été fusionné, mais pas livré. Un bug qui atteint la production fait perdre autant de points que sa gravité.</li>
+<li>Un bug attrapé en PR rapporte <strong>3 points</strong>. Attrapé la nuit, <strong>1 point</strong> : il a été fusionné, mais pas livré. Un bug qui atteint la production fait perdre autant de points que sa gravité, de 1 (gênant) à 3 (grave). Un bug ne compte qu’une fois, au premier pipeline qui l’attrape.</li>
 </ul>
 
 <h2>4. La livraison (50 min)</h2>
 <p>Le formateur présente les modifications une par une, comme une PR : un titre, une description, le diff. Avant chaque révélation, chaque équipe peut parier : « notre pipeline l’attrape » ou « il passe ». Les résultats ont été mesurés en faisant réellement tourner chaque suite sur chaque modification.</p>
 </main>
+<footer>INF243 Stratégie de tests · MAALSI · CESI Rouen · Cas d'étude fictif · Supports conçus avec l’aide de Claude (Anthropic).</footer>
 </body>
 </html>
