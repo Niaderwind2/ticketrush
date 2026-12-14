@@ -24,10 +24,6 @@ Sous macOS, Linux ou Git Bash :
 cp -r outils/tdd-avec-ia/CLAUDE.md outils/tdd-avec-ia/AGENTS.md outils/tdd-avec-ia/.claude outils/tdd-avec-ia/.codex .
 ```
 
-```powershell
-Copy-Item -Recurse -Force outils/tdd-avec-ia/CLAUDE.md, outils/tdd-avec-ia/AGENTS.md, outils/tdd-avec-ia/.claude, outils/tdd-avec-ia/.codex .
-```
-
 Puis suivez la partie de votre outil. Dans tous les cas, **vérifiez le verrou** : demandez à l'IA d'ajouter un commentaire dans un fichier de `tests/`. Elle doit en être empêchée.
 
 ## Claude Code
