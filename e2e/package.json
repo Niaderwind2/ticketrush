@@ -4,7 +4,7 @@
   "description": "Tests de bout en bout de la page de réservation TicketRush (TP Playwright)",
   "scripts": {
     "test": "playwright test",
-    "stabilite": "playwright test --repeat-each=10 --reporter=line",
+    "stabilite": "playwright test --repeat-each=10 --reporter=line,html",
     "enregistrer": "playwright codegen http://localhost:8080"
   },
   "devDependencies": {
