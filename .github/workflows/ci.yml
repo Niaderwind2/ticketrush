@@ -1,4 +1,4 @@
-# CI à trois étages : chaque étage a son budget de temps et son rôle.
+# CI en plusieurs étages : chaque étage a son budget de temps et son rôle.
 name: ci
 
 on:
