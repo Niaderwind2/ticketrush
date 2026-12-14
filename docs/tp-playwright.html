@@ -31,7 +31,7 @@
 cd e2e
 npm install
 npx playwright install chromium</code></pre>
-<p>Ouvrez <a href="http://localhost:8080">http://localhost:8080</a> et réservez une place à la main.</p>
+<p>Ouvrez <a href="http://localhost:8080">http://localhost:8080</a> et réservez une place à la main. Si toutes les places sont prises, videz les réservations : <code>curl -X POST http://localhost:8080/admin/reset</code> (ou <code>Invoke-WebRequest -Method Post http://localhost:8080/admin/reset</code> sous PowerShell).</p>
 
 <h2>1. Mesurer l’instabilité (10 min)</h2>
 <pre><code>npm run stabilite      # lance chaque test 10 fois</code></pre>

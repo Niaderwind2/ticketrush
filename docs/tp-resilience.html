@@ -36,7 +36,7 @@
 <p>Avant de commencer, l’application doit tourner : <code>docker compose up -d --build --wait</code>. Sous Windows, les scripts <code>.sh</code> se lancent dans Git Bash, installé avec Git ; <code>panne-paiement</code> existe aussi en <code>.ps1</code>.</p>
 
 <h2>1. Observer (15 min)</h2>
-<p>Réservez une place sur <a href="http://localhost:8080">http://localhost:8080</a>, puis déclenchez une panne avant de cliquer sur « Payer ». Testez les trois pannes :</p>
+<p>Réservez une place sur <a href="http://localhost:8080">http://localhost:8080</a>, puis déclenchez une panne avant de cliquer sur « Payer ». Testez les trois pannes : Si toutes les places sont prises, videz les réservations : <code>curl -X POST http://localhost:8080/admin/reset</code> (ou <code>Invoke-WebRequest -Method Post http://localhost:8080/admin/reset</code> sous PowerShell).</p>
 <pre><code>./scripts/panne-paiement.sh lent      # ou .ps1 sous Windows
 ./scripts/panne-paiement.sh coupe
 ./scripts/panne-paiement.sh muet

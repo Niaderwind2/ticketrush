@@ -61,6 +61,7 @@ Le dossier `outils/tdd-avec-ia/` contient les fichiers de règles à copier pour
 |---|---|
 | `docker compose up -d --build --wait` | Lance TicketRush sur http://localhost:8080 |
 | `docker compose down -v` | Arrête tout et efface la base |
+| `curl -X POST http://localhost:8080/admin/reset` (PowerShell : `Invoke-WebRequest -Method Post http://localhost:8080/admin/reset`) | Remet toutes les places en vente, si la salle est pleine |
 | `dotnet test tests/TicketRush.UnitTests` | Tests unitaires |
 | `dotnet test tests/TicketRush.IntegrationTests` | Tests d'intégration (PostgreSQL dans un conteneur) |
 | `dotnet test --collect:"XPlat Code Coverage"` | Tests avec couverture |
