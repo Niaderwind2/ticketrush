@@ -33,7 +33,7 @@
 <p>Le <strong>score de mutation</strong> est la part de mutants tués. C'est une mesure bien plus honnête que la couverture.</p>
 
 <h2>1. Mesurer le point de départ (5 min)</h2>
-<p>Le module <code>src/TicketRush.Domain/Pricing.cs</code> calcule les prix. Ses tests sont dans <code>tests/TicketRush.UnitTests/PricingTests.cs</code> : une vingtaine, qui passent tous et couvrent toutes les branches. Lisez-les rapidement : auriez-vous accepté cette suite en revue de code ?</p>
+<p>Le module <code>src/TicketRush.Domain/Pricing.cs</code> calcule les prix. Ses tests sont dans <code>tests/TicketRush.UnitTests/PricingTests.cs</code> : une vingtaine, qui passent tous et couvrent toutes les branches. Lisez-les rapidement : auriez-vous accepté cette suite de tests en revue de code ?</p>
 <pre><code>cd tests/TicketRush.UnitTests
 dotnet tool restore
 dotnet stryker</code></pre>
@@ -46,7 +46,7 @@ dotnet stryker</code></pre>
 <p>Objectif : tuer le plus de mutants survivants possible. Écrivez chaque test d'après la <strong>règle métier</strong> (ci-dessous), pas d'après le code. <strong>Attention : le code n'est peut-être pas juste.</strong> Si un test écrit d'après la règle échoue, ne le modifiez pas : vous avez trouvé un bug. Corrigez <code>Pricing.cs</code>, relancez les tests, et notez-le. À la main, ou en guidant l'IA avec le rapport Stryker : donnez-lui le mutant précis et la règle métier, pas seulement le code. Pour chaque mutant tué, notez dans un fichier <code>notes.md</code> :</p>
 <ul>
 <li>le mutant (ligne, modification) ;</li>
-<li>pourquoi la suite du collègue ne le voyait pas ;</li>
+<li>pourquoi la suite de tests du collègue ne le voyait pas ;</li>
 <li>la règle métier ou la frontière que votre test vérifie désormais.</li>
 </ul>
 <div class="callout"><p><strong>La règle métier du prix</strong> (elle fait foi, pas le code) : prix de base Fosse 65 €, catégorie 1 89 €, catégorie 2 49 € ; tarif réduit -20 %, enfant -50 % (interdit en fosse) ; frais de service 1,50 € par billet, plafonnés à 6 € par commande ; early bird : -10 % sur le sous-total si l'achat a lieu <strong>au moins</strong> 30 jours avant le concert ; les frais ne sont <strong>jamais</strong> remisés. Voir aussi le <a href="contexte.html#metier">contexte TicketRush</a>.</p></div>
