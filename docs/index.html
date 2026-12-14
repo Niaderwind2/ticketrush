@@ -11,75 +11,71 @@
 <a class="brand" href="index.html">Stratégie de tests <span>· TicketRush</span></a>
 <a href="index.html" aria-current="page">Accueil</a>
 <a href="contexte.html">TicketRush</a>
-<a href="matin.html">Matin</a>
-<a href="lab-1.html">Lab 1</a>
-<a href="lab-2.html">Lab 2</a>
-<a href="ci.html">CI et agent IA</a>
+<a href="tp-tdd-ia.html">TDD avec l’IA</a>
+<a href="lab-2.html">Mutation</a>
+<a href="tp-proprietes.html">Propriétés</a>
+<a href="tp-contrat.html">Contrat</a>
+<a href="tp-playwright.html">Playwright</a>
+<a href="tp-charge.html">Charge</a>
+<a href="tp-resilience.html">Résilience</a>
+<a href="jeu-budget-ci.html">Jeu du budget CI</a>
 <a href="trame.html">Trame</a>
-<a href="fiche-memo.html">Fiche mémo</a>
 </nav></header>
 <main>
 
-<p class="kicker">INF243 · MAALSI A2</p>
+<p class="kicker">INF243 · MAALSI A2 · deux jours</p>
 <h1>Stratégie de tests</h1>
-<p class="lead">Quand l'IA écrit une partie du code, les tests deviennent la spécification et le garde-fou. Aujourd'hui, on apprend à décider quoi tester, à quel niveau, et à prouver que nos tests servent à quelque chose.</p>
+<p class="lead">Quand l'IA écrit une partie du code, les tests deviennent la spécification et le garde-fou. Pendant ces deux jours, on apprend à décider quoi tester, à quel niveau, et à prouver que nos tests servent à quelque chose.</p>
 
 <div class="callout">
-<p><strong>Le point de départ.</strong> TicketRush a 42 tests unitaires, tous verts. Le jour de l'ouverture des ventes, 25 places sont vendues deux fois et des clients qui ont double-cliqué se retrouvent avec deux réservations. Comment est-ce possible ?</p>
+<p><strong>Le point de départ.</strong> TicketRush a 42 tests unitaires, qui passent tous. Le jour de l'ouverture des ventes, 25 places sont vendues deux fois, et des clients qui ont double-cliqué se retrouvent avec deux réservations. Comment est-ce possible ?</p>
 </div>
 
-<h2>Ce que vous saurez faire ce soir</h2>
+<h2>Ce que vous saurez faire</h2>
 <div class="grid">
-<div class="card accent"><h3>Partir des risques</h3><p>Construire une stratégie de test à partir des risques et des attributs de qualité, sans appliquer la pyramide par réflexe.</p></div>
+<div class="card accent"><h3>Partir des risques</h3><p>Construire une stratégie de test à partir des risques et des caractéristiques de qualité, sans appliquer la pyramide par réflexe.</p></div>
 <div class="card accent"><h3>Choisir le bon test</h3><p>Choisir le type, le niveau et la doublure (mock, fake, vraie base en conteneur), et justifier ce choix.</p></div>
-<div class="card accent"><h3>Mesurer la qualité des tests</h3><p>Juger des tests écrits par une IA (ou par vous) avec le mutation testing plutôt qu'avec la couverture.</p></div>
-<div class="card accent"><h3>Automatiser</h3><p>Placer chaque test dans le bon étage du pipeline CI/CD, avec un budget de temps.</p></div>
-<div class="card accent"><h3>Rédiger</h3><p>Écrire une stratégie et un plan de test avec une trame que vous réutiliserez pour Good Food.</p></div>
+<div class="card accent"><h3>Mesurer la qualité des tests</h3><p>Juger des tests écrits par une IA, ou par vous, avec le mutation testing plutôt qu'avec la couverture.</p></div>
+<div class="card accent"><h3>Automatiser</h3><p>Placer chaque suite de tests à la bonne étape du pipeline CI/CD, avec un budget de temps.</p></div>
+<div class="card accent"><h3>Rédiger</h3><p>Écrire une stratégie et un plan de test avec une trame que vous réutiliserez sur vos projets.</p></div>
 </div>
 
-<h2>La version un jour</h2>
+<p>Chaque TP part d'un code qui a l'air propre. L'outil vous montre ce que les autres tests ne voient pas, puis vous corrigez, seul ou avec votre IA.</p>
+
+<h2>Jour 1</h2>
 <div class="table-wrap"><table>
-<tr><th>Horaire</th><th>Séquence</th></tr>
-<tr><td class="time">8h30</td><td><strong>Panne en direct</strong> : l'ouverture des ventes de TicketRush</td></tr>
-<tr><td class="time">8h45</td><td>Auto-positionnement (Wooclap)</td></tr>
-<tr><td class="time">8h50</td><td><a href="matin.html#debat">Débat mouvant</a> : cinq affirmations à trancher</td></tr>
-<tr><td class="time">9h30</td><td><a href="matin.html#apport">Apport flash</a> : politique, stratégie, plan ; types de tests et ISO 25010 ; modèles</td></tr>
-<tr><td class="time">10h00</td><td><a href="matin.html#atelier">Atelier risques sous contrainte</a></td></tr>
-<tr><td class="time">11h05</td><td><a href="matin.html#stagiaire">L'IA comme stagiaire</a> : auditer une stratégie générée</td></tr>
-<tr><td class="time">11h25</td><td><a href="matin.html#revue">Revue croisée</a> : défendre trois choix</td></tr>
-<tr><td class="time">13h10</td><td><a href="lab-1.html">Lab 1</a> : ce que le mock ne voit pas, corrigé en TDD</td></tr>
-<tr><td class="time">14h10</td><td><a href="lab-2.html">Lab 2</a> : le tournoi des mutants</td></tr>
-<tr><td class="time">15h10</td><td><a href="ci.html">Démo</a> : un agent IA arrêté par la CI</td></tr>
-<tr><td class="time">15h30</td><td><a href="trame.html">Rédaction</a> : stratégie et plan de test de TicketRush</td></tr>
-<tr><td class="time">16h10</td><td>Transfert vers votre entreprise, retour à chaud</td></tr>
+<tr><th>TP</th><th>Ce que l'outil révèle</th><th>Durée</th></tr>
+<tr><td><a href="tp-tdd-ia.html">TP 1 · TDD avec l’IA</a></td><td>Vous écrivez le test, l'IA écrit le code sans pouvoir toucher au test.</td><td class="time">1 h 15</td></tr>
+<tr><td><a href="lab-2.html">TP 2 · Mutation</a></td><td>Des tests qui passent sans rien vérifier.</td><td class="time">50 min</td></tr>
+<tr><td><a href="tp-proprietes.html">TP 3 · Propriétés</a></td><td>Un calcul juste sur vos exemples et faux sur d'autres valeurs.</td><td class="time">50 min</td></tr>
+<tr><td><a href="tp-contrat.html">TP 4 · Contrat</a></td><td>Une modification de l'API qui casse l'application mobile.</td><td class="time">1 h</td></tr>
 </table></div>
 
-<h2>La version deux jours : les ateliers</h2>
-<p>Chaque atelier part d'un code qui a l'air propre. L'outil vous montre ce que les autres tests ne voient pas, puis vous corrigez, seul ou avec votre IA.</p>
+<h2>Jour 2</h2>
 <div class="table-wrap"><table>
-<tr><th>Atelier</th><th>Ce que l'outil révèle</th></tr>
-<tr><td><a href="tp-tdd-ia.html">TDD avec l’IA</a></td><td>Vous écrivez le test, l'IA écrit le code sans pouvoir toucher au test.</td></tr>
-<tr><td><a href="lab-2.html">Mutation</a></td><td>Des tests qui passent sans rien vérifier.</td></tr>
-<tr><td><a href="tp-proprietes.html">Propriétés</a></td><td>Un calcul juste sur vos exemples et faux sur d'autres valeurs.</td></tr>
-<tr><td><a href="tp-contrat.html">Contrat</a></td><td>Une modification de l'API qui casse l'appli mobile.</td></tr>
-<tr><td><a href="tp-playwright.html">Playwright</a></td><td>Des tests de bout en bout générés par une IA, qui échouent presque à chaque fois.</td></tr>
-<tr><td><a href="tp-charge.html">Charge</a></td><td>Une correction juste mais beaucoup trop lente.</td></tr>
-<tr><td><a href="tp-resilience.html">Résilience</a></td><td>Ce que fait l'API quand le service de paiement tombe.</td></tr>
-<tr><td><a href="jeu-budget-ci.html">Jeu du budget CI</a></td><td>Choisir ses étapes de pipeline pour attraper des bugs cachés.</td></tr>
+<tr><th>TP</th><th>Ce que l'outil révèle</th><th>Durée</th></tr>
+<tr><td><a href="tp-playwright.html">TP 5 · Playwright</a></td><td>Des tests de bout en bout générés par une IA, qui échouent presque à chaque fois.</td><td class="time">55 min</td></tr>
+<tr><td><a href="tp-charge.html">TP 6 · Charge</a></td><td>Une correction juste, mais beaucoup trop lente.</td><td class="time">55 min</td></tr>
+<tr><td><a href="tp-resilience.html">TP 7 · Résilience</a></td><td>Ce que fait l'API quand le service de paiement tombe.</td><td class="time">50 min</td></tr>
+<tr><td><a href="jeu-budget-ci.html">Jeu du budget CI</a></td><td>Composer ses pipelines avec un temps limité, puis voir quels bugs cachés ils attrapent.</td><td class="time">1 h 50</td></tr>
+<tr><td><a href="trame.html">Atelier projet</a></td><td>La stratégie de test de votre projet, avec la trame.</td><td class="time">50 min</td></tr>
 </table></div>
 
 <h2>Le dépôt</h2>
-<p>Tout le code est dans le dépôt <a href="https://github.com/Niaderwind2/ticketrush">Niaderwind2/ticketrush</a> :</p>
+<p>Tout le code est dans le dépôt <a href="https://github.com/Niaderwind2/ticketrush">Niaderwind2/ticketrush</a> :</p>
 <pre><code>git clone https://github.com/Niaderwind2/ticketrush
 cd ticketrush
 docker compose up -d --build --wait</code></pre>
-<p>Deux pistes, au choix :</p>
+<p>Deux pistes, au choix :</p>
 <div class="grid">
-<div class="card"><h3>Piste code (C#)</h3><p>SDK .NET 10 et Docker. Vous modifiez le code et ses tests : xUnit, NSubstitute, Testcontainers, Stryker.NET.</p></div>
-<div class="card"><h3>Piste boîte noire</h3><p>Docker seulement. Vous testez l'API HTTP dans le langage de votre choix : k6, Python, Java, Bash...</p></div>
+<div class="card"><h3>Piste code (C#)</h3><p>SDK .NET 10 et Docker. Vous modifiez le code et ses tests : xUnit, NSubstitute, Testcontainers, Stryker.NET.</p></div>
+<div class="card"><h3>Piste boîte noire</h3><p>Docker seulement. Vous testez l'API HTTP dans le langage de votre choix : k6, Python, Java, Bash...</p></div>
 </div>
-<p>Dans la version deux jours, les TP 1 à 4 se font en C#. Si vous suivez la piste boîte noire, faites-les en binôme avec quelqu’un de la piste code. Les TP 5 à 7 (Playwright, k6, Toxiproxy) ne demandent pas de C#.</p>
-<p>Les solutions sont dans les branches <code>lab-1-solution</code> et <code>lab-2-solution</code>, puis <code>tp-proprietes-solution</code> et <code>tp-resilience-solution</code>. Les regarder avant d'avoir cherché, c'est se priver de l'entraînement.</p>
+<p>Les TP 1 à 4 se font en C#. Si vous suivez la piste boîte noire, faites-les en binôme avec quelqu’un de la piste code. Les TP 5 à 7 (Playwright, k6, Toxiproxy) ne demandent pas de C#.</p>
+<p>Les solutions sont dans les branches <code>lab-1-solution</code>, <code>lab-2-solution</code>, <code>tp-proprietes-solution</code> et <code>tp-resilience-solution</code>. Les regarder avant d'avoir cherché, c'est se priver de l'entraînement.</p>
+
+<h2>Pour aller plus loin</h2>
+<p>Les supports de la version en un jour restent disponibles : <a href="matin.html">Penser la stratégie</a>, <a href="lab-1.html">Lab 1, ce que le mock ne voit pas</a>, <a href="ci.html">La CI et l'agent IA</a> et la <a href="fiche-memo.html">fiche mémo</a>.</p>
 
 </main>
 <footer>INF243 Stratégie de tests · MAALSI · CESI Rouen · Cas d'étude fictif · Supports conçus avec l’aide de Claude (Anthropic).</footer>

@@ -22,25 +22,36 @@
 <a href="trame.html">Trame</a>
 </nav></header>
 <main>
-<p class="kicker">Jour 2 · 13h00-14h50 · en équipe</p>
+<p class="kicker">Jour 2 · environ 1 h 50 · en équipe</p>
 <h1>Le jeu du budget CI</h1>
-<p class="lead">Votre équipe écrit la stratégie de test de TicketRush, avec l’aide de l’IA. Puis le formateur livre huit modifications, préparées à l’avance. Certaines cachent un bug. Votre pipeline les attrapera-t-il ?</p>
+<p class="lead">Votre équipe joue l’équipe de développement de TicketRush. Elle choisit les suites de tests qui tourneront dans sa CI, avec un temps limité. Ensuite, le formateur livre huit modifications préparées à l’avance, qui cachent chacune un bug. Votre CI les attrapera-t-elle ?</p>
 
-<h2>1. Écrire la stratégie avec l’IA (40 min)</h2>
-<p>L’IA peut rédiger une stratégie de test en une minute. Elle sera générique : elle ne connaît ni vos risques, ni vos incidents, ni votre budget. Votre travail, c’est de lui donner le bon contexte et d’exiger le bon rendu.</p>
+<div class="callout"><p><strong>Le principe.</strong> Toutes les suites de tests réunies prennent 43 minutes, et vous n’avez que 30 minutes de budget au total. Impossible de tout prendre : il faut choisir, à partir des risques de TicketRush.</p></div>
+
+<h2>Étape 1 · Écrire la stratégie (25 min)</h2>
+<p>Avec ou sans l’IA, comme vous préférez. Si vous l’utilisez, sachez qu’elle rédige une stratégie en une minute, mais générique : elle ne connaît ni vos risques, ni vos incidents, ni votre budget. C’est à vous de les lui donner.</p>
+<p>Ce qu’il faut prendre en compte :</p>
 <ul>
-<li><strong>Le contexte</strong> : le métier (une billetterie, des pics de vente), les incidents d’hier (double vente, quota, paiement), l’architecture (API sur plusieurs serveurs, base partagée, application mobile, prestataire de paiement), et le budget de CI ci-dessous.</li>
-<li><strong>Le rendu</strong> : la liste des risques classés, les suites de tests retenues pour chaque pipeline avec leur justification, et ce que vous choisissez de ne pas tester.</li>
+<li>le métier : une billetterie, avec des pics de vente à l’ouverture ;</li>
+<li>les incidents vus au jour 1 : la double vente, le quota contourné sur deux serveurs, le paiement qui ne répond plus ;</li>
+<li>l’architecture : l’API sur plusieurs serveurs, une base partagée, une application mobile, un prestataire de paiement ;</li>
+<li>le budget de CI de l’étape 2.</li>
 </ul>
-<p>Rendu attendu à 13h40 : un premier jet de stratégie (une page : les risques classés et vos choix), que vous développerez à 15h10 avec la trame, et votre <strong>fiche de pipeline</strong>. La fiche tient en deux lignes : « PR : suite, suite… (total : … min) » et « Nuit : suite, suite… (total : … min) ».</p>
+<p>Ce que vous écrivez : <strong>une page</strong>, avec vos risques classés du plus grave au moins grave, et ce que vous choisissez de ne pas tester, avec la raison.</p>
 
-<h2>2. Les suites de tests possibles</h2>
+<h2>Étape 2 · Composer vos deux pipelines (15 min)</h2>
+<p>Votre CI a deux pipelines :</p>
+<ul>
+<li><strong>Le pipeline de PR</strong> tourne sur chaque modification, avant la fusion. Budget : <strong>10 minutes au maximum</strong>.</li>
+<li><strong>Le pipeline de nuit</strong> tourne après la fusion, avant la mise en production du lendemain matin. Budget : <strong>20 minutes au maximum</strong>.</li>
+</ul>
+<p>Dans la liste ci-dessous, choisissez les suites de tests de chaque pipeline. Les suites de tests tournent l’une après l’autre, donc leurs durées s’additionnent. Une suite de tests peut être dans les deux pipelines, mais elle compte alors dans les deux budgets.</p>
 <table>
-<thead><tr><th>Suite de tests</th><th>Ce qu’elle vérifie</th><th>Coût en CI</th></tr></thead>
+<thead><tr><th>Suite de tests</th><th>Ce qu’elle vérifie</th><th>Durée en CI</th></tr></thead>
 <tbody>
 <tr><td>Unitaires</td><td>Les règles métier, avec des exemples</td><td>1 min</td></tr>
 <tr><td>Propriétés</td><td>Les règles métier, sur des centaines de cas générés</td><td>1 min</td></tr>
-<tr><td>Mutation</td><td>La qualité des tests unitaires (score minimal : 85 %)</td><td>10 min</td></tr>
+<tr><td>Mutation</td><td>La qualité des tests unitaires (score minimal : 85 %)</td><td>10 min</td></tr>
 <tr><td>Intégration</td><td>L’API avec un vrai PostgreSQL, y compris sur deux serveurs</td><td>4 min</td></tr>
 <tr><td>Contrat</td><td>Ce que l’application mobile attend de l’API</td><td>2 min</td></tr>
 <tr><td>Bout en bout</td><td>Le parcours de réservation dans un navigateur</td><td>8 min</td></tr>
@@ -48,17 +59,27 @@
 <tr><td>Résilience</td><td>Le comportement quand le paiement tombe en panne</td><td>5 min</td></tr>
 </tbody>
 </table>
+<p>Écrivez votre <strong>fiche de pipeline</strong> en deux lignes, sur ce modèle (c’est un exemple de forme, pas une bonne réponse) :</p>
+<pre><code>PR   : Unitaires, Bout en bout          (total : 9 min / 10)
+Nuit : Mutation, Résilience             (total : 15 min / 20)</code></pre>
+<div class="callout"><p><strong>À rendre au formateur à la fin des 40 minutes :</strong> votre fiche de pipeline. Gardez votre page de stratégie : elle servira au débrief.</p></div>
 
-<h2>3. Les règles</h2>
-<ul>
-<li><strong>Pipeline de PR</strong> : 10 minutes au maximum. Il tourne sur chaque modification, avant la fusion. Les suites de tests tournent l’une après l’autre : leurs durées s’additionnent.</li>
-<li><strong>Pipeline de nuit</strong> : 20 minutes au maximum. Il tourne après la fusion, avant la mise en production du lendemain matin.</li>
-<li>Une suite de tests peut figurer dans les deux pipelines, mais elle compte dans chaque budget.</li>
-<li>Un bug attrapé en PR rapporte <strong>3 points</strong>. Attrapé la nuit, <strong>1 point</strong> : il a été fusionné, mais pas livré. Un bug qui atteint la production fait perdre autant de points que sa gravité, de 1 (gênant) à 3 (grave). Un bug ne compte qu’une fois, au premier pipeline qui l’attrape.</li>
-</ul>
-
-<h2>4. La livraison (50 min)</h2>
-<p>Le formateur présente les modifications une par une, comme une PR : un titre, une description, le diff. Avant chaque révélation, chaque équipe peut parier : « notre pipeline l’attrape » ou « il passe ». Les résultats ont été mesurés en faisant réellement tourner chaque suite de tests sur chaque modification.</p>
+<h2>Étape 3 · La livraison (50 min)</h2>
+<p>Le formateur présente les huit modifications une par une, comme des PR : un titre, une description, le code modifié. Pour chacune :</p>
+<ol>
+<li>Votre équipe parie : « notre CI l’attrape » ou « elle passe ».</li>
+<li>Le formateur révèle quelles suites de tests échouent sur cette modification. Ces résultats ont été mesurés en faisant réellement tourner chaque suite de tests sur chaque modification.</li>
+<li>Vous comptez vos points avec votre fiche.</li>
+</ol>
+<table>
+<thead><tr><th>Le bug est attrapé…</th><th>Points</th></tr></thead>
+<tbody>
+<tr><td>par une suite de tests de votre pipeline de PR</td><td><strong>+3</strong></td></tr>
+<tr><td>sinon, par une suite de tests de votre pipeline de nuit (il a été fusionné, mais pas livré)</td><td><strong>+1</strong></td></tr>
+<tr><td>par aucune des deux : il part en production</td><td><strong>moins sa gravité</strong>, de 1 (gênant) à 3 (grave)</td></tr>
+</tbody>
+</table>
+<p>À la fin, chaque équipe explique un bug qui lui a échappé : quelle suite de tests l’aurait vu, et pourquoi ne l’avait-elle pas prise ?</p>
 </main>
 <footer>INF243 Stratégie de tests · MAALSI · CESI Rouen · Cas d'étude fictif · Supports conçus avec l’aide de Claude (Anthropic).</footer>
 </body>
