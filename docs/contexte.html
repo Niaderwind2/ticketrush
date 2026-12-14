@@ -53,6 +53,7 @@
 <div class="table-wrap"><table>
 <tr><th>Sujet</th><th>Contrainte</th></tr>
 <tr><td>Charge</td><td>À l'ouverture des ventes d'un gros concert : 20 000 personnes en 5 minutes. Le reste du temps, quelques dizaines de requêtes par minute.</td></tr>
+<tr><td>Hébergement</td><td>En production, l'API tourne sur plusieurs serveurs derrière un répartiteur de charge, qui envoie chaque requête à l'un ou à l'autre. Tous partagent la même base PostgreSQL. En local, <code>docker compose</code> n'en lance qu'un.</td></tr>
 <tr><td>Performance</td><td>95 % des réservations en moins de 500 ms, même pendant le pic.</td></tr>
 <tr><td>Argent</td><td>Un client débité sans billet, c'est un appel au support, un remboursement manuel et un avis négatif.</td></tr>
 <tr><td>Données</td><td>Noms, e-mails, historiques d'achat : données personnelles soumises au RGPD.</td></tr>
