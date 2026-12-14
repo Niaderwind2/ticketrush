@@ -7,6 +7,30 @@ Toute la journée sert à comprendre comment c'est possible, et comment l'évite
 
 > Support de cours : dossier [`docs/`](docs/index.html) (publiable avec GitHub Pages).
 
+## Les consignes des TP
+
+Toutes les consignes sont des pages HTML dans le dossier [`docs/`](docs/). Deux façons de les lire :
+
+- en ligne : https://niaderwind2.github.io/ticketrush ;
+- en local, après le clone : ouvrez `docs/index.html` dans votre navigateur (double-clic), puis naviguez avec le menu.
+
+| Page | Contenu |
+|---|---|
+| `docs/index.html` | Accueil et déroulé des deux jours |
+| `docs/contexte.html` | Le cas TicketRush : le métier, les règles, les contraintes |
+| `docs/tp-tdd-ia.html` | TP 1 : le TDD avec l'IA (squelette du test fourni) |
+| `docs/lab-2.html` | TP 2 : le mutation testing avec Stryker |
+| `docs/tp-proprietes.html` | TP 3 : les tests de propriétés |
+| `docs/tp-contrat.html` | TP 4 : les tests de contrat avec Pact |
+| `docs/tp-playwright.html` | TP 5 : les tests de bout en bout |
+| `docs/tp-charge.html` | TP 6 : les tests de charge avec k6 |
+| `docs/tp-resilience.html` | TP 7 : les tests de résilience avec Toxiproxy |
+| `docs/jeu-budget-ci.html` | Le jeu du budget CI |
+| `docs/trame.html` | Trame de stratégie de test et de plan de test |
+| `docs/fiche-memo.html` | Fiche mémo |
+
+Le dossier `outils/tdd-avec-ia/` contient les fichiers de règles à copier pour le TP 1 (Claude Code, Codex, Antigravity).
+
 ## Avant le cours (obligatoire)
 
 1. Installez **Git** et **Docker Desktop** (ou Rancher Desktop), puis démarrez Docker.
