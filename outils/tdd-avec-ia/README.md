@@ -12,6 +12,14 @@ git diff HEAD -- tests/     # doit être vide après le travail de l'IA
 
 Copiez d'abord le contenu de ce dossier à la racine du dépôt :
 
+Sous Windows (PowerShell) :
+
+```powershell
+Copy-Item -Recurse -Force outils/tdd-avec-ia/CLAUDE.md, outils/tdd-avec-ia/AGENTS.md, outils/tdd-avec-ia/.claude, outils/tdd-avec-ia/.codex -Destination .
+```
+
+Sous macOS, Linux ou Git Bash :
+
 ```bash
 cp -r outils/tdd-avec-ia/CLAUDE.md outils/tdd-avec-ia/AGENTS.md outils/tdd-avec-ia/.claude outils/tdd-avec-ia/.codex .
 ```
